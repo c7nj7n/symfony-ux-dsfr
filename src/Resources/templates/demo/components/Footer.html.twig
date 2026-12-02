@@ -84,6 +84,20 @@
         </div>
 
         <div class="fr-mt-4v">
+            <h4 class="fr-h5">Footer avec service personalisé et image agrandie (5.5rem)</h4>
+            <div class="fr-mt-2v">
+                <twig:UxDsfr:Footer
+                    service_link="#"
+                    service_logo="/bundles/symfonyuxdsfr/images/placeholder.9x16.png"
+                    logo_title="Mon Service"
+                    service_title="Service Public"
+                    brand_operator_style="width: 5.5rem"
+                >
+                </twig:UxDsfr:Footer>
+            </div>
+        </div>
+
+        <div class="fr-mt-4v">
             <h4 class="fr-h5">Footer avec partenaires</h4>
             <div class="fr-mt-2v">
                 {% set partners = {
@@ -203,6 +217,7 @@
 service_logo: Chemin du logo du service (optionnel)
 logo_title: Titre personnalisé du logo (optionnel)
 service_title: Titre du service (optionnel)
+brand_operator_style: Style du logo de l'opérateur (optionnel)
 partners: Tableau de partenaires avec structure main/subs (optionnel)
 
 Blocs :
