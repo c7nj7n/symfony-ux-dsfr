@@ -11,7 +11,11 @@ use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
 class Logo
 {
     #[ExposeInTemplate]
-    public ?string $service_logo = null;
+    public ?string $service_logo = null; // operator logo
     #[ExposeInTemplate]
-    public ?string $link = null;
+    public ?string $service_title = null; // operator name, the logo's alt
+    #[ExposeInTemplate]
+    public ?string $brand_operator_style = null; // operator logo style attribute
+    #[ExposeInTemplate]
+    public ?string $link = '/'; // home page
 }

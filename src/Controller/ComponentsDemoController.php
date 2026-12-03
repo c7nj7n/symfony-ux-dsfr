@@ -20,6 +20,12 @@ class ComponentsDemoController extends AbstractController
         return $this->render('@UxDsfr/demo/components/Accordion.html.twig');
     }
 
+    #[Route('/Notice', '_Notice')]
+    public function Notice()
+    {
+        return $this->render('@UxDsfr/demo/components/Notice.html.twig');
+    }
+
     #[Route('/Badge', '_Badge')]
     public function Badge()
     {
@@ -54,6 +60,12 @@ class ComponentsDemoController extends AbstractController
     public function Callout()
     {
         return $this->render('@UxDsfr/demo/components/Callout.html.twig');
+    }
+
+    #[Route('/Chart', '_Chart')]
+    public function Chart()
+    {
+        return $this->render('@UxDsfr/demo/components/Chart.html.twig');
     }
 
     #[Route('/Card', '_Card')]
@@ -92,10 +104,28 @@ class ComponentsDemoController extends AbstractController
         return $this->render('@UxDsfr/demo/components/Icon.html.twig');
     }
 
+    #[Route('/Modal', '_Modal')]
+    public function Modal()
+    {
+        return $this->render('@UxDsfr/demo/components/Modal.html.twig');
+    }
+
     #[Route('/Quote', '_Quote')]
     public function Quote()
     {
         return $this->render('@UxDsfr/demo/components/Quote.html.twig');
+    }
+
+    #[Route('/Pagination', '_Pagination')]
+    public function Pagination()
+    {
+        return $this->render('@UxDsfr/demo/components/Pagination.html.twig');
+    }
+
+    #[Route('/Stepper', '_Stepper')]
+    public function Stepper()
+    {
+        return $this->render('@UxDsfr/demo/components/Stepper.html.twig');
     }
 
     #[Route('/Summary', '_Summary')]
@@ -122,10 +152,22 @@ class ComponentsDemoController extends AbstractController
         return $this->render('@UxDsfr/demo/components/ThemeSwitcher.html.twig');
     }
 
+    #[Route('/Upload', '_Upload')]
+    public function Upload()
+    {
+        return $this->render('@UxDsfr/demo/components/Upload.html.twig');
+    }
+
     #[Route('/LayoutBody', '_LayoutBody')]
     public function LayoutBody()
     {
         return $this->render('@UxDsfr/demo/components/LayoutBody.html.twig');
+    }
+
+    #[Route('/LayoutSideMenu', '_LayoutSideMenu')]
+    public function LayoutSideMenu()
+    {
+        return $this->render('@UxDsfr/demo/components/LayoutSideMenu.html.twig');
     }
 
     #[Route('/Tag', '_Tag')]

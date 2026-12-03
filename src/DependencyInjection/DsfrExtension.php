@@ -55,9 +55,7 @@ class DsfrExtension extends Extension implements PrependExtensionInterface
     {
         if ($container->hasExtension('twig')) {
             $container->prependExtensionConfig('twig', [
-                'paths' => [
-                    dirname(__DIR__).'/Resources/templates' => 'UxDsfr',
-                ],
+                'paths' => $this->templatePaths($container),
                 'globals' => [
                     'ux_dsfr_integration_mode' => $config['dsfr_integration_mode'],
                 ],
@@ -66,6 +64,36 @@ class DsfrExtension extends Extension implements PrependExtensionInterface
                 $container->prependExtensionConfig('twig', ['form_themes' => ['@UxDsfr/form/form_dsfr_layout.html.twig']]);
             }
         }
+    }
+
+    /**
+     * The @UxDsfr namespace: the application's templates/bundles/SymfonyUxDsfrBundle/ first, when it exists, so that
+     * a template there overrides the bundle's one, as Symfony does for a bundle's own namespace.
+     *
+     * @return array<string, string>
+     */
+    private function templatePaths(ContainerBuilder $container): array
+    {
+        $paths = [];
+        $override = $this->twigDefaultPath($container).'/bundles/SymfonyUxDsfrBundle';
+        // Tracked, so that creating the directory rebuilds the container
+        if ($container->fileExists($override, false)) {
+            $paths[$override] = 'UxDsfr';
+        }
+        $paths[dirname(__DIR__).'/Resources/templates'] = 'UxDsfr';
+
+        return $paths;
+    }
+
+    /** Twig's default_path, the application's templates directory */
+    private function twigDefaultPath(ContainerBuilder $container): string
+    {
+        $path = '%kernel.project_dir%/templates';
+        foreach ($container->getExtensionConfig('twig') as $config) {
+            $path = $config['default_path'] ?? $path;
+        }
+
+        return $container->getParameterBag()->resolveValue($path);
     }
 
     private function enableTwigComponentConfiguration(ContainerBuilder $container): void

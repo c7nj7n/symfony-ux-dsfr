@@ -4,24 +4,52 @@
     <h1 class="fr-h1">Summary</h1>
     <div class="fr-mt-4v">
         <twig:UxDsfr:Callout color="blue-ecume">
-            <p class="fr-mb-0">Le composant <code>Summary</code> affiche un résumé de contenu ou un sommaire de navigation à l’intérieur d’une page.</p>
+            <p class="fr-mb-0">Le composant <code>Summary</code> est le sommaire d’une page : une liste numérotée d’ancres vers ses sections, sur un niveau d’imbrication.</p>
         </twig:UxDsfr:Callout>
     </div>
 
-<h2 class="fr-h3">Summary</h2>
     <div class="fr-mt-4v">
         <h3 class="fr-h4">Rendu</h3>
         <div class="fr-mt-4v">
-            <twig:UxDsfr:Summary title="Titre du résumé">
-                <p>Contenu du résumé qui peut être déployé.</p>
+            <twig:UxDsfr:Summary :items="[
+                {label: 'Première section', href: '#section-1', items: [
+                    {label: 'Sous-section 1.1', href: '#section-1-1'},
+                    {label: 'Sous-section 1.2', href: '#section-1-2'},
+                ]},
+                {label: 'Deuxième section', href: '#section-2'},
+                {label: 'Troisième section', href: '#section-3'},
+            ]" />
+        </div>
+        <p class="fr-mt-4v">Le titre vaut « Sommaire » par défaut ; <code>title</code> le remplace et <code>titleTag</code> en fait un titre (<code>h2</code> à <code>h6</code>) plutôt qu’un <code>&lt;p&gt;</code>. <code>id</code> préfixe l’identifiant du titre, unique par défaut.</p>
+        <div class="fr-mt-4v">
+            <twig:UxDsfr:Summary id="summary-custom" :items="[{label: 'Contexte', href: '#context'}, {label: 'Décision', href: '#decision'}]" title="Dans cette page" titleTag="h2" />
+        </div>
+        <p class="fr-mt-4v">Sans <code>items</code>, le bloc de contenu fournit la liste.</p>
+        <div class="fr-mt-4v">
+            <twig:UxDsfr:Summary>
+                <ol>
+                    <li><a class="fr-summary__link" href="#a">Lien libre</a></li>
+                </ol>
             </twig:UxDsfr:Summary>
         </div>
     </div>
+
     <div class="fr-mt-4v">
-        <h3 class="fr-h4">Code snippel</h3>
+        <h3 class="fr-h4">Code snippets</h3>
         <div class="code-snippet">
-            {% set code = "&lt;twig:UxDsfr:Summary title=\"Titre\"&gt;
-    &lt;p&gt;Contenu.&lt;/p&gt;
+            {% set code = "&lt;twig:UxDsfr:Summary :items=\"[
+    {label: 'Première section', href: '#section-1', items: [
+        {label: 'Sous-section 1.1', href: '#section-1-1'},
+    ]},
+    {label: 'Deuxième section', href: '#section-2'},
+]\" /&gt;
+
+&lt;twig:UxDsfr:Summary id=\"summary-custom\" :items=\"items\" title=\"Dans cette page\" titleTag=\"h2\" /&gt;
+
+&lt;twig:UxDsfr:Summary&gt;
+    &lt;ol&gt;
+        &lt;li&gt;&lt;a class=\"fr-summary__link\" href=\"#a\"&gt;Lien libre&lt;/a&gt;&lt;/li&gt;
+    &lt;/ol&gt;
 &lt;/twig:UxDsfr:Summary&gt;" %}
             <pre><code class="language-html">{{ code|raw }}</code></pre>
         </div>
