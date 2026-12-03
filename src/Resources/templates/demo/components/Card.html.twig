@@ -9,7 +9,7 @@
     </div>
 
 <div class="fr-mt-4v">
-    <h2 class="fr-h3">Rendu de base</h2>
+    <h2 class="fr-h3 fr-mt-8v">Rendu</h2>
     <div class="fr-mt-4v">
         <div class="fr-mt-2v">
             <twig:UxDsfr:Card>
@@ -86,7 +86,7 @@
                 href="#"
                 card_header="/bundles/symfonyuxdsfr/images/placeholder.16x9.png"
                 card_header_alt="Description de l'image"
-                horizontal="true">
+                :horizontal="true">
                 {% block card_title %}Carte horizontale avec illustration{% endblock %}
                 {% block content %}
                     <p class="fr-card__desc">Cette carte est affichée en mode horizontal avec une image d'illustration.</p>
@@ -101,7 +101,7 @@
     href=\"#\"
     card_header=\"/path/to/image.jpg\"
     card_header_alt=\"Description de l'image\"
-    horizontal=\"true\"&gt;
+    :horizontal=\"true\"&gt;
     {% block card_title %}Carte horizontale avec illustration{% endblock %}
     {% block content %}
         &lt;p class=\"fr-card__desc\"&gt;Description du contenu.&lt;/p&gt;
@@ -117,7 +117,7 @@
             <twig:UxDsfr:Card
                 href="#"
                 card_header="/bundles/symfonyuxdsfr/images/placeholder.16x9.png"
-                download="true"
+                :download="true"
                 file_type="PDF"
                 file_size="2.5 MB">
                 {% block card_title %}Document à télécharger{% endblock %}
@@ -134,7 +134,7 @@
     href=\"#\"
     card_header=\"/path/to/image.jpg\"
     card_header_alt=\"Description de l'image\"
-    download=\"true\"
+    :download=\"true\"
     file_type=\"PDF\"
     file_size=\"2.5 MB\"&gt;
     {% block card_title %}Carte de type téléchargement{% endblock %}
@@ -182,5 +182,28 @@
         </div>
     </div>
 </div>
-{% endblock %}
 
+<h2 class="fr-h3 fr-mt-8v">Options</h2>
+<div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Options de Card</caption><thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Défaut</th><th scope="col">Valeurs autorisées</th></tr></thead><tbody>
+<tr><td><code>href</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
+<tr><td><code>card_header</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
+<tr><td><code>card_header_alt</code></td><td><code>string</code></td><td><code>''</code></td><td>—</td></tr>
+<tr><td><code>link_type</code></td><td><code>string</code></td><td><code>'fr-enlarge-link'</code></td><td>—</td></tr>
+<tr><td><code>horizontal</code></td><td><code>bool</code></td><td><code>false</code></td><td>—</td></tr>
+<tr><td><code>download</code></td><td><code>bool</code></td><td><code>false</code></td><td>—</td></tr>
+<tr><td><code>file_size</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
+<tr><td><code>file_type</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
+</tbody></table></div></div></div></div>
+
+<h2 class="fr-h3 fr-mt-8v">Blocs Twig</h2>
+<div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Blocs Twig disponibles</caption><thead><tr><th scope="col">Bloc</th><th scope="col">Usage</th></tr></thead><tbody>
+<tr><td><code>card_title</code></td><td>Zone personnalisable du template.</td></tr>
+<tr><td><code>content</code></td><td>Zone personnalisable du template.</td></tr>
+</tbody></table></div></div></div></div>
+
+<h2 class="fr-h3 fr-mt-8v">Attributs HTML</h2>
+<p>Les attributs <code>class</code>, <code>id</code>, <code>aria-*</code> et les attributs de données sont fusionnés avec les attributs DSFR via <code>attributes.defaults(...)</code>.</p>
+
+<h2 class="fr-h3 fr-mt-8v">Snippets de code</h2>
+<p>Voir les exemples Twig ci-dessous pour une utilisation fidèle du composant.</p>
+{% endblock %}

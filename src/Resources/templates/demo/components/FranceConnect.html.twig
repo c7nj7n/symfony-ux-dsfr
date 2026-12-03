@@ -1,52 +1,31 @@
-{% extends "@UxDsfr/demo/components.html.twig" %}
-
+{% extends '@UxDsfr/demo/components.html.twig' %}
 {% block text_content %}
-    <h1 class="fr-h1">FranceConnect</h1>
-    <div class="fr-mt-4v">
-        <twig:UxDsfr:Callout color="blue-ecume">
-            <p class="fr-mb-0">Le composant <code>FranceConnect</code> affiche le bouton d’authentification FranceConnect, FranceConnect+ et ProConnect du DSFR.</p>
-        </twig:UxDsfr:Callout>
-    </div>
-
-    <h2 class="fr-h3">Rendu de base</h2>
-    <div class="fr-mt-4v">
-        <div class="fr-mt-4v">
-            <twig:UxDsfr:Button:FranceConnect />
-        </div>
-    </div>
-    <div class="fr-mt-4v">
-        <p><strong>Code snippet</strong></p>
-        <div class="code-snippet">
-            {% set code = "&lt;twig:UxDsfr:FranceConnect /&gt;" %}
-            <twig:UxDsfr:Highlight><pre><code class="language-twig">{{ code|raw }}</code></pre></twig:UxDsfr:Highlight>
-        </div>
-    </div>
-
-    <h2 class="fr-h3 fr-mt-8v">FranceConnect+</h2>
-    <div class="fr-mt-4v">
-        <div class="fr-mt-4v">
-            <twig:UxDsfr:Button:FranceConnect provider="franceconnect_plus" />
-        </div>
-    </div>
-    <div class="fr-mt-4v">
-        <p><strong>Code snippet</strong></p>
-        <div class="code-snippet">
-            {% set code = "&lt;twig:UxDsfr:FranceConnect provider=\"franceconnect_plus\" /&gt;" %}
-            <twig:UxDsfr:Highlight><pre><code class="language-twig">{{ code|raw }}</code></pre></twig:UxDsfr:Highlight>
-        </div>
-    </div>
-
-    <h2 class="fr-h3 fr-mt-8v">ProConnect</h2>
-    <div class="fr-mt-4v">
-        <div class="fr-mt-4v">
-            <twig:UxDsfr:Button:FranceConnect provider="proconnect" />
-        </div>
-    </div>
-    <div class="fr-mt-4v">
-        <p><strong>Code snippet</strong></p>
-        <div class="code-snippet">
-            {% set code = "&lt;twig:UxDsfr:FranceConnect provider=\"proconnect\" /&gt;" %}
-            <twig:UxDsfr:Highlight><pre><code class="language-twig">{{ code|raw }}</code></pre></twig:UxDsfr:Highlight>
-        </div>
-    </div>
+<h1 class="fr-h1">FranceConnect</h1>
+<div class="fr-mt-4v">
+    <twig:UxDsfr:Callout color="blue-ecume">
+        <p class="fr-mb-0">Le sous-composant <code>Button:FranceConnect</code> affiche les boutons FranceConnect, FranceConnect+ ou ProConnect.</p>
+    </twig:UxDsfr:Callout>
+</div>
+<h2 class="fr-h3 fr-mt-8v">Rendu</h2>
+<div class="fr-mt-4v">
+    <twig:UxDsfr:Button:FranceConnect />
+    <twig:UxDsfr:Button:FranceConnect provider="franceconnect_plus" />
+    <twig:UxDsfr:Button:FranceConnect provider="proconnect" />
+</div>
+<h2 class="fr-h3 fr-mt-8v">Snippets de code</h2>
+<h3 class="fr-h5 fr-mt-6v">FranceConnect</h3>
+<twig:UxDsfr:Highlight><pre><code class="language-html">&lt;twig:UxDsfr:Button:FranceConnect /&gt;</code></pre></twig:UxDsfr:Highlight>
+<h3 class="fr-h5 fr-mt-6v">FranceConnect+</h3>
+<twig:UxDsfr:Highlight><pre><code class="language-html">&lt;twig:UxDsfr:Button:FranceConnect provider="franceconnect_plus" /&gt;</code></pre></twig:UxDsfr:Highlight>
+<h3 class="fr-h5 fr-mt-6v">ProConnect</h3>
+<twig:UxDsfr:Highlight><pre><code class="language-html">&lt;twig:UxDsfr:Button:FranceConnect provider="proconnect" /&gt;</code></pre></twig:UxDsfr:Highlight>
+<h2 class="fr-h3 fr-mt-8v">Options</h2>
+<div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Options de Button:FranceConnect</caption><thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Défaut</th><th scope="col">Valeurs autorisées</th></tr></thead><tbody>
+<tr><td><code>provider</code></td><td><code>string</code></td><td><code>'franceconnect'</code></td><td>franceconnect, franceconnect_plus, proconnect</td></tr>
+<tr><td><code>type</code></td><td><code>string</code></td><td><code>'button'</code></td><td>button, submit, reset</td></tr>
+</tbody></table></div></div></div></div>
+<h2 class="fr-h3 fr-mt-8v">Blocs Twig</h2>
+<p>Aucun bloc Twig public supplémentaire n’est déclaré par ce composant.</p>
+<h2 class="fr-h3 fr-mt-8v">Attributs HTML</h2>
+<p>Les attributs <code>class</code>, <code>id</code>, <code>aria-*</code> et les attributs de données sont fusionnés avec les attributs DSFR via <code>attributes.defaults(...)</code>.</p>
 {% endblock %}

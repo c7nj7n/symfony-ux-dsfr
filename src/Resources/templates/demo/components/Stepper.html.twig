@@ -9,7 +9,7 @@
     </div>
 
     <div class="fr-mt-4v">
-        <h2 class="fr-h2">Rendu</h2>
+        <h2 class="fr-h3 fr-mt-8v">Rendu</h2>
         <p><code>steps</code> liste les titres des étapes dans l’ordre, <code>current</code> est le numéro de l’étape en cours (à partir de 1). La dernière étape n’affiche pas d’étape suivante.</p>
         <div class="fr-mt-4v">
             <twig:UxDsfr:Stepper :steps="['Identité', 'Coordonnées', 'Justificatifs']" :current="2" />
@@ -31,4 +31,20 @@
             <pre><code class="language-html">{{ code|raw }}</code></pre>
         </twig:UxDsfr:Highlight>
     </div>
+
+<h2 class="fr-h3 fr-mt-8v">Options</h2>
+<div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Options de Stepper</caption><thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Défaut</th><th scope="col">Valeurs autorisées</th></tr></thead><tbody>
+<tr><td><code>steps</code></td><td><code>array</code></td><td><code>[]</code></td><td>—</td></tr>
+<tr><td><code>current</code></td><td><code>int</code></td><td><code>1</code></td><td>—</td></tr>
+<tr><td><code>titleTag</code></td><td><code>string</code></td><td><code>'h2'</code></td><td>h2, h3, h4, h5, h6</td></tr>
+</tbody></table></div></div></div></div>
+
+<h2 class="fr-h3 fr-mt-8v">Attributs HTML</h2>
+<p>Les attributs <code>class</code>, <code>id</code>, <code>aria-*</code> et les attributs de données sont fusionnés avec les attributs DSFR via <code>attributes.defaults(...)</code>.</p>
+
+<h2 class="fr-h3 fr-mt-8v">Snippets de code</h2>
+<p>Voir les exemples Twig ci-dessous pour une utilisation fidèle du composant.</p>
+
+<h2 class="fr-h3 fr-mt-8v">Blocs Twig</h2>
+<p>Aucun bloc Twig public supplémentaire n’est déclaré par ce composant.</p>
 {% endblock %}

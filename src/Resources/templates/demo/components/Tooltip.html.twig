@@ -1,0 +1,43 @@
+{% extends '@UxDsfr/demo/components.html.twig' %}
+
+{% block text_content %}
+    <h1 class="fr-h1">Tooltip</h1>
+
+    <div class="fr-mt-4v">
+        <twig:UxDsfr:Callout color="blue-ecume">
+            <p class="fr-mb-0">Le composant <code>Tooltip</code> fournit une information contextuelle associée à un élément au survol ou au focus.</p>
+        </twig:UxDsfr:Callout>
+    </div>
+
+    <h2 class="fr-h3 fr-mt-8v">Exemples</h2>
+    <h3 class="fr-h4 fr-mt-6v">Rendu</h3>
+    <div class="fr-mt-4v">
+        <button class="fr-btn" aria-describedby="tooltip-demo" type="button">Bouton</button>
+        <twig:UxDsfr:Tooltip id="tooltip-demo" content="Texte explicatif" position="top" />
+    </div>
+
+    <h3 class="fr-h4 fr-mt-6v">Positions disponibles</h3>
+    <div class="fr-mt-4v fr-flex fr-flex-gap-2v">
+        <twig:UxDsfr:Tooltip id="tooltip-bottom" content="En dessous" position="bottom" />
+        <twig:UxDsfr:Tooltip id="tooltip-left" content="À gauche" position="left" />
+        <twig:UxDsfr:Tooltip id="tooltip-right" content="À droite" position="right" />
+    </div>
+
+    <h4 class="fr-h5 fr-mt-6v">Snippet de code</h4>
+    {% set code = '&lt;button class="fr-btn" aria-describedby="tooltip-demo" type="button"&gt;Bouton&lt;/button&gt;
+&lt;twig:UxDsfr:Tooltip id="tooltip-demo" content="Texte explicatif" position="top" /&gt;' %}
+    <twig:UxDsfr:Highlight><pre><code class="language-html">{{ code|raw }}</code></pre></twig:UxDsfr:Highlight>
+
+    <h2 class="fr-h3 fr-mt-8v">Options</h2>
+    <div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Options de Tooltip</caption><thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Défaut</th><th scope="col">Valeurs autorisées</th></tr></thead><tbody>
+    <tr><td><code>content</code></td><td><code>string</code></td><td><code>requis</code></td><td>—</td></tr>
+    <tr><td><code>position</code></td><td><code>string</code></td><td><code>'top'</code></td><td>top, bottom, left, right</td></tr>
+    <tr><td><code>attributes</code></td><td><code>array</code></td><td><code>[]</code></td><td>—</td></tr>
+    </tbody></table></div></div></div></div>
+
+    <h2 class="fr-h3 fr-mt-8v">Blocs Twig</h2>
+    <p>Aucun bloc Twig public supplémentaire n’est déclaré par ce composant.</p>
+
+    <h2 class="fr-h3 fr-mt-8v">Attributs HTML</h2>
+    <p>Les attributs <code>class</code>, <code>id</code>, <code>aria-*</code> et les attributs de données sont fusionnés avec les attributs DSFR via <code>attributes.defaults(...)</code>.</p>
+{% endblock %}
