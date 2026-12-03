@@ -41,6 +41,8 @@ stepper:
   next: 'Next step:'
 tag:
   dismiss: 'Remove %label%'
+summary:
+  title: Summary
 sidemenu:
   button: In this section
 pagination:
@@ -55,5 +57,9 @@ header:
   navigation: Main menu
 skiplinks:
   label: Quick access
+upload:
+  max_size: 'Maximum size: %size%.'
+  formats: 'Supported formats: %formats%.'
+  multiple: 'Several files allowed.'
 chart:
   data: Chart data

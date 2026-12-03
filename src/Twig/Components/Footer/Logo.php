@@ -15,5 +15,7 @@ class Logo
     #[ExposeInTemplate]
     public ?string $service_title = null; // operator name, the logo's alt
     #[ExposeInTemplate]
+    public ?string $brand_operator_style = null; // operator logo style attribute
+    #[ExposeInTemplate]
     public ?string $link = '/'; // home page
 }
