@@ -39,7 +39,7 @@ abstract class AbstractChart
     abstract public function getElement(): string;
 
     /**
-     * The chart's own attributes from this type's options, e.g. stacked="true"
+     * The chart's own attributes from this type's options, e.g. stacked="true".
      *
      * @return array<string, string>
      */
@@ -80,7 +80,17 @@ abstract class AbstractChart
     /** The chart's y attribute: one list of values per series */
     public function getY(): string
     {
-        return $this->json(array_map(array_values(...), array_values($this->series)));
+        return $this->json(array_values($this->getSeriesValues()));
+    }
+
+    /**
+     * Each series' values as a list, by series name: a series keyed by label reads like one given as a list.
+     *
+     * @return array<string|int, list<int|float>>
+     */
+    public function getSeriesValues(): array
+    {
+        return array_map(array_values(...), $this->series);
     }
 
     /** The chart's name attribute: the series names */
@@ -101,7 +111,7 @@ abstract class AbstractChart
     }
 
     /**
-     * Boolean options as the chart's "true" attributes, the false ones left out
+     * Boolean options as the chart's "true" attributes, the false ones left out.
      *
      * @param array<string, bool> $options
      *
