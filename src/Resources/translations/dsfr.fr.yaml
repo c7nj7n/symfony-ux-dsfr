@@ -41,6 +41,8 @@ stepper:
   next: 'Étape suivante :'
 tag:
   dismiss: 'Retirer %label%'
+summary:
+  title: Sommaire
 sidemenu:
   button: Dans cette rubrique
 pagination:
@@ -55,3 +57,9 @@ header:
   navigation: Menu principal
 skiplinks:
   label: Accès rapide
+upload:
+  max_size: 'Taille maximale : %size%.'
+  formats: 'Formats supportés : %formats%.'
+  multiple: 'Plusieurs fichiers possibles.'
+chart:
+  data: Données du graphique

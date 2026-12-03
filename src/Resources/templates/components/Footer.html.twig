@@ -4,9 +4,21 @@
             {# footer_brand takes a Footer:Logo whose content is markup, e.g. a name on two lines #}
             {% block footer_brand %}
                 {% if logo_title %}
-                    <twig:UxDsfr:Footer:Logo :link="service_link" :service_logo="service_logo" :service_title="service_title">{{ logo_title }}</twig:UxDsfr:Footer:Logo>
+                    <twig:UxDsfr:Footer:Logo
+                        :link="service_link"
+                        :service_logo="service_logo"
+                        :service_title="service_title"
+                        :brand_operator_style="brand_operator_style"
+                    >
+                        {{ logo_title }}
+                    </twig:UxDsfr:Footer:Logo>
                 {% else %}
-                    <twig:UxDsfr:Footer:Logo :link="service_link" :service_logo="service_logo" :service_title="service_title"></twig:UxDsfr:Footer:Logo>
+                    <twig:UxDsfr:Footer:Logo
+                        :link="service_link"
+                        :service_logo="service_logo"
+                        :service_title="service_title"
+                        :brand_operator_style="brand_operator_style"
+                    ></twig:UxDsfr:Footer:Logo>
                 {% endif %}
             {% endblock %}
             <div class="fr-footer__content">
