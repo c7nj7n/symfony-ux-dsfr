@@ -94,6 +94,9 @@ Create your first page template that extends the base template. For example, cre
 </twig:UxDsfr:Layout:Container>
 {% endblock %}
 ```
+### Overriding templates
+To change a template of the bundle, a component's included, copy it to `templates/bundles/SymfonyUxDsfrBundle/`, at the same path as in the bundle's `src/Resources/templates/`, and edit the copy. For example, `templates/bundles/SymfonyUxDsfrBundle/components/Badge.html.twig` replaces the `Badge` component's template.
+
 ### Demo route
 **For development only**, you can add the following line in your `config/routes.yaml` file to access the Symfony Ux DSFR bundle documentation.
 You will be able to see some examples of the DSFR components in action.
