@@ -61,3 +61,5 @@ upload:
   max_size: 'Taille maximale : %size%.'
   formats: 'Formats supportés : %formats%.'
   multiple: 'Plusieurs fichiers possibles.'
+chart:
+  data: Données du graphique
