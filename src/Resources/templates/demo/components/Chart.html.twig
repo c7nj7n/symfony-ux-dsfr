@@ -12,14 +12,16 @@
     {% from _self import snippet %}
     {% set months = ['Janvier', 'Février', 'Mars', 'Avril'] %}
     <h1 class="fr-h1">Chart</h1>
-    <p>
-        Un composant par type de graphique <a href="https://github.com/GouvernementFR/dsfr-chart" target="_blank" rel="noopener">DSFR Chart</a> :
-        <code>Chart:Bar</code>, <code>Chart:Line</code> et <code>Chart:Pie</code>. Chacun affiche son graphique et, dessous, ses données dans un tableau,
-        l’alternative accessible que le DSFR demande, et charge lui-même DSFR Chart, sur les seules pages qui ont un graphique.
-        Ils partagent <code>labels</code>, <code>series</code>, <code>caption</code>, <code>labelsHeader</code>, <code>table</code> et <code>chartId</code> ;
-        chaque type a ses options (<code>stacked</code> et <code>horizontal</code> pour les barres, <code>fill</code> pour les secteurs).
-        Les autres attributs vont au graphique : <code>selected-palette</code>, <code>unit-tooltip</code>, <code>aspect-ratio</code>…
-    </p>
+    <twig:UxDsfr:Callout color="blue-ecume">
+        <p class="fr-mb-0">
+            Un composant par type de graphique <a href="https://github.com/GouvernementFR/dsfr-chart" target="_blank" rel="noopener">DSFR Chart</a> :
+            <code>Chart:Bar</code>, <code>Chart:Line</code> et <code>Chart:Pie</code>. Chacun affiche son graphique et, dessous, ses données dans un tableau,
+            l’alternative accessible que le DSFR demande, et charge lui-même DSFR Chart, sur les seules pages qui ont un graphique.
+            Ils partagent <code>labels</code>, <code>series</code>, <code>caption</code>, <code>labelsHeader</code>, <code>table</code> et <code>chartId</code> ;
+            chaque type a ses options (<code>stacked</code> et <code>horizontal</code> pour les barres, <code>fill</code> pour les secteurs).
+            Les autres attributs vont au graphique : <code>selected-palette</code>, <code>unit-tooltip</code>, <code>aspect-ratio</code>…
+        </p>
+    </twig:UxDsfr:Callout>
 
     <h2 class="fr-h3 fr-mt-8v">Barres</h2>
     <twig:UxDsfr:Chart:Bar caption="Dossiers ouverts et clos par mois" labelsHeader="Mois" :labels="months" :series="{'Ouverts': [12, 19, 7, 15], 'Clos': [4, 9, 11, 6]}" selected-palette="categorical" unit-tooltip="dossiers" />
@@ -46,4 +48,30 @@
     <p>Quand les mêmes données sont déjà dans la page : <code>:table="false"</code>.</p>
     <twig:UxDsfr:Chart:Bar :labels="months" :series="{'Ouverts': [12, 19, 7, 15]}" :table="false" />
     {{ snippet('‹twig:UxDsfr:Chart:Bar :labels="months" :series="{\'Ouverts\': [12, 19, 7, 15]}" :table="false" />') }}
+    <h2 class="fr-h3 fr-mt-8v">Options</h2>
+    <div class="fr-table fr-mt-4v">
+        <div class="fr-table__wrapper">
+            <div class="fr-table__container">
+                <div class="fr-table__content">
+                    <table>
+                        <caption>Options des composants Chart</caption>
+                        <thead>
+                            <tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Défaut</th><th scope="col">Composant</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr><td><code>labels</code></td><td><code>array</code></td><td><code>[]</code></td><td>Tous</td></tr>
+                        <tr><td><code>series</code></td><td><code>array</code></td><td><code>[]</code></td><td>Tous</td></tr>
+                        <tr><td><code>caption</code></td><td><code>string</code></td><td><code>''</code></td><td>Tous</td></tr>
+                        <tr><td><code>labelsHeader</code></td><td><code>string</code></td><td><code>''</code></td><td>Tous</td></tr>
+                        <tr><td><code>table</code></td><td><code>bool</code></td><td><code>true</code></td><td>Tous</td></tr>
+                        <tr><td><code>chartId</code></td><td><code>string</code></td><td>ID généré</td><td>Tous</td></tr>
+                        <tr><td><code>stacked</code></td><td><code>bool</code></td><td><code>false</code></td><td><code>Chart:Bar</code></td></tr>
+                        <tr><td><code>horizontal</code></td><td><code>bool</code></td><td><code>false</code></td><td><code>Chart:Bar</code></td></tr>
+                        <tr><td><code>fill</code></td><td><code>bool</code></td><td><code>false</code></td><td><code>Chart:Pie</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}
