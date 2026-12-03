@@ -42,6 +42,10 @@ Encore
         from: './node_modules/@gouvfr/dsfr/dist/icons',
         to: '/icons/[path][name].[ext]',
     })
+    .copyFiles({
+        from: './node_modules/@gouvfr/dsfr/dist/favicon',
+        to: '/favicon/[path][name].[ext]',
+    })
     // DSFR Chart as published, loaded by the Chart component only on the pages that have a chart
     .copyFiles({
         from: './node_modules/@gouvfr/dsfr-chart/dist/DSFRChart',
