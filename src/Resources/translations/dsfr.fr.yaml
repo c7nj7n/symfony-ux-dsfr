@@ -57,3 +57,7 @@ header:
   navigation: Menu principal
 skiplinks:
   label: Accès rapide
+upload:
+  max_size: 'Taille maximale : %size%.'
+  formats: 'Formats supportés : %formats%.'
+  multiple: 'Plusieurs fichiers possibles.'
