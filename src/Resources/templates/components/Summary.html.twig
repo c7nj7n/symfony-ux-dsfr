@@ -1,6 +1,25 @@
-<details class="fr-summary">
-    <summary class="fr-summary__title">{{ title }}</summary>
-    <div class="fr-summary__text">
+<nav {{ attributes.defaults({
+    'aria-labelledby': id ~ '-title',
+    'class': 'fr-summary',
+    'role': 'navigation',
+}) }}>
+    <{{ titleTag }} class="fr-summary__title" id="{{ id }}-title">{{ title ?? 'summary.title'|trans({}, 'dsfr') }}</{{ titleTag }}>
+    {% if items is not empty %}
+        <ol>
+            {% for item in items %}
+                <li>
+                    <a class="fr-summary__link" href="{{ item.href }}">{{ item.label }}</a>
+                    {% if item.items ?? false %}
+                        <ol>
+                            {% for subitem in item.items %}
+                                <li><a class="fr-summary__link" href="{{ subitem.href }}">{{ subitem.label }}</a></li>
+                            {% endfor %}
+                        </ol>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ol>
+    {% else %}
         {% block content %}{% endblock %}
-    </div>
-</details>
+    {% endif %}
+</nav>

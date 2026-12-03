@@ -41,6 +41,8 @@ stepper:
   next: 'Next step:'
 tag:
   dismiss: 'Remove %label%'
+summary:
+  title: Summary
 sidemenu:
   button: In this section
 pagination:
