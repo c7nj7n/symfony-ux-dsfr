@@ -21,6 +21,8 @@ class Footer
     #[ExposeInTemplate]
     public ?string $service_title = null;
     #[ExposeInTemplate]
+    public ?string $brand_operator_style = null;
+    #[ExposeInTemplate]
     public ?array $partners = null;
     #[ExposeInTemplate]
     public ?string $description = null; // fr-footer__content-desc, above the mandatory links

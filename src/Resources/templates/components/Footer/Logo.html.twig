@@ -5,7 +5,7 @@
     {% set home_title = 'footer.home_link_title'|trans({}, 'dsfr') %}
     {% if service_logo %}
         <twig:UxDsfr:GouvLogo>{{ logo_name }}</twig:UxDsfr:GouvLogo>
-        {% set logo %}<img class="fr-footer__logo" style="width: 3.5rem" src="{{ service_logo }}" alt="{{ service_title }}">{% endset %}
+        {% set logo %}<img class="fr-footer__logo" style="{{ brand_operator_style ?: 'width: 3.5rem' }}" src="{{ service_logo }}" alt="{{ service_title }}">{% endset %}
         {% if link %}
             <a class="fr-footer__brand-link" href="{{ link }}" title="{{ home_title }} - {{ service_title }} - {{ entity }}">{{ logo }}</a>
         {% else %}
