@@ -78,18 +78,24 @@
         </div>
         <h2 class="fr-h2">Balise</h2>
         <p>Le badge est un <code>&lt;p&gt;</code> ; <code>tag="span"</code> le place dans un lien, une cellule de tableau ou un groupe de badges.</p>
+        <h2 class="fr-h2">Groupe de badges</h2>
+        <p>Plusieurs badges ensemble vont dans un <code>Badge:Group</code>, un badge par <code>&lt;li&gt;</code> ; <code>size="sm"</code> sur le groupe réduit tous ses badges.</p>
         <div class="fr-mt-4v">
-            <ul class="fr-badges-group">
+            <twig:UxDsfr:Badge:Group>
                 <li><twig:UxDsfr:Badge tag="span" type="info" content="Badge 1"/></li>
                 <li><twig:UxDsfr:Badge tag="span" type="success" content="Badge 2"/></li>
-            </ul>
+            </twig:UxDsfr:Badge:Group>
+            <twig:UxDsfr:Badge:Group size="sm">
+                <li><twig:UxDsfr:Badge tag="span" type="info" content="Badge 1"/></li>
+                <li><twig:UxDsfr:Badge tag="span" type="success" content="Badge 2"/></li>
+            </twig:UxDsfr:Badge:Group>
         </div>
         <div class="fr-mt-4v">
             <p><strong>Code snippet</strong></p>
-            {% set code7 = "&lt;ul class=\"fr-badges-group\"&gt;
+            {% set code7 = "&lt;twig:UxDsfr:Badge:Group size=\"sm\"&gt;
     &lt;li&gt;&lt;twig:UxDsfr:Badge tag=\"span\" type=\"info\" content=\"Badge 1\" /&gt;&lt;/li&gt;
     &lt;li&gt;&lt;twig:UxDsfr:Badge tag=\"span\" type=\"success\" content=\"Badge 2\" /&gt;&lt;/li&gt;
-&lt;/ul&gt;" %}
+&lt;/twig:UxDsfr:Badge:Group&gt;" %}
             <twig:UxDsfr:Highlight>
                 <pre><code class="language-html">{{ code7|raw }}</code></pre>
             </twig:UxDsfr:Highlight>
