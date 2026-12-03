@@ -10,7 +10,7 @@
 
 <h2 class="fr-h3">Footer</h2>
     <div class="fr-mt-4v">
-        <h3 class="fr-h4">Rendu</h3>
+        <h2 class="fr-h3 fr-mt-8v">Rendu</h2>
         <div class="fr-mt-4v">
             <h4 class="fr-h5">Footer simple</h4>
             <div class="fr-mt-2v">
@@ -139,7 +139,7 @@
     </div>
 
     <div class="fr-mt-4v">
-        <h3 class="fr-h4">Exemples de code</h3>
+        <h2 class="fr-h3 fr-mt-8v">Snippets de code</h2>
         <div class="code-snippet">
             <h4 class="fr-h5">Footer simple</h4>
             {% set code1 = "&lt;twig:UxDsfr:Footer service_link=\"#\"&gt;
@@ -227,4 +227,18 @@ Blocs :
 &lt;/twig:UxDsfr:Footer&gt;" %}
         <pre><code class="language-html">{{ code|raw }}</code></pre>
     </div>
+
+<h2 class="fr-h3 fr-mt-8v">Blocs Twig</h2>
+<div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Blocs Twig disponibles</caption><thead><tr><th scope="col">Bloc</th><th scope="col">Usage</th></tr></thead><tbody>
+<tr><td><code>footer_brand</code></td><td>Zone personnalisable du template.</td></tr>
+<tr><td><code>footer_content</code></td><td>Zone personnalisable du template.</td></tr>
+<tr><td><code>footer_menu</code></td><td>Zone personnalisable du template.</td></tr>
+<tr><td><code>footer_copy</code></td><td>Zone personnalisable du template.</td></tr>
+</tbody></table></div></div></div></div>
+
+<h2 class="fr-h3 fr-mt-8v">Attributs HTML</h2>
+<p>Les attributs <code>class</code>, <code>id</code>, <code>aria-*</code> et les attributs de données sont fusionnés avec les attributs DSFR via <code>attributes.defaults(...)</code>.</p>
+
+<h2 class="fr-h3 fr-mt-8v">Options</h2>
+<p>Aucune option PHP spécifique n’est exposée par ce composant.</p>
 {% endblock %}

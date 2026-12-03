@@ -11,7 +11,7 @@
 <h2 class="fr-h3">Theme Switcher</h2>
 
     <div class="fr-mt-4v">
-        <h3 class="fr-h4">Rendu</h3>
+        <h2 class="fr-h3 fr-mt-8v">Rendu</h2>
         <div class="fr-mt-4v">
             <p>Le composant propose un sélecteur de thème (clair / sombre / système).</p>
 
@@ -24,7 +24,7 @@
     </div>
 
     <div class="fr-mt-4v">
-        <h3 class="fr-h4">Exemples de code</h3>
+        <h2 class="fr-h3 fr-mt-8v">Snippets de code</h2>
         <div class="code-snippet">
             <h4 class="fr-h5">Usage simple</h4>
             {% set code1 = "&lt;twig:UxDsfr:ThemeSwitcher /&gt;" %}
@@ -39,5 +39,13 @@ Traductions : src/Resources/translations/dsfr.*.yaml</code></pre>
             <p>Le composant attend que le JS DSFR soit chargé (entrypoint <code>dsfr</code>). Si vous utilisez les pages de démonstration du bundle via l'app hôte, les assets sont inclus automatiquement.</p>
         </div>
     </div>
-{% endblock %}
 
+<h2 class="fr-h3 fr-mt-8v">Attributs HTML</h2>
+<p>Les attributs <code>class</code>, <code>id</code>, <code>aria-*</code> et les attributs de données sont fusionnés avec les attributs DSFR via <code>attributes.defaults(...)</code>.</p>
+
+<h2 class="fr-h3 fr-mt-8v">Options</h2>
+<p>Aucune option PHP spécifique n’est exposée par ce composant.</p>
+
+<h2 class="fr-h3 fr-mt-8v">Blocs Twig</h2>
+<p>Aucun bloc Twig public supplémentaire n’est déclaré par ce composant.</p>
+{% endblock %}

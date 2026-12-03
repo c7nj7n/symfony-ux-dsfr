@@ -17,7 +17,7 @@
         </twig:UxDsfr:Callout>
     </div>
 
-    <h2 class="fr-h3 fr-mt-8v">Rendu de base</h2>
+    <h2 class="fr-h3 fr-mt-8v">Rendu</h2>
     <twig:UxDsfr:Header service_title="Mon service" service_tagline="Ma tagline" service_link="#accueil" menu_id="header-menu-base" />
     {{ snippet('‹twig:UxDsfr:Header service_title="Mon service" service_tagline="Ma tagline" service_link="/" />') }}
 
@@ -100,4 +100,20 @@ blocs: service_badges, header_tools, header_navigation, search_form
 Header:ToolsMenu: label, items [{label, href, current}], icon, hint, title, id (unique par défaut)
 Nav:Item: href, current (sinon comparé au chemin de la requête), id du sous-menu, bloc sub_menu
 Skiplinks: links [{label, href}]") }}
+
+<h2 class="fr-h3 fr-mt-8v">Blocs Twig</h2>
+<div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Blocs Twig disponibles</caption><thead><tr><th scope="col">Bloc</th><th scope="col">Usage</th></tr></thead><tbody>
+<tr><td><code>header_navigation</code></td><td>Zone personnalisable du template.</td></tr>
+<tr><td><code>header_tools</code></td><td>Zone personnalisable du template.</td></tr>
+<tr><td><code>service_badges</code></td><td>Zone personnalisable du template.</td></tr>
+<tr><td><code>brand_service_title</code></td><td>Zone personnalisable du template.</td></tr>
+<tr><td><code>brand_service_tag</code></td><td>Zone personnalisable du template.</td></tr>
+<tr><td><code>search_form</code></td><td>Zone personnalisable du template.</td></tr>
+</tbody></table></div></div></div></div>
+
+<h2 class="fr-h3 fr-mt-8v">Attributs HTML</h2>
+<p>Les attributs <code>class</code>, <code>id</code>, <code>aria-*</code> et les attributs de données sont fusionnés avec les attributs DSFR via <code>attributes.defaults(...)</code>.</p>
+
+<h2 class="fr-h3 fr-mt-8v">Snippets de code</h2>
+<p>Voir les exemples Twig ci-dessous pour une utilisation fidèle du composant.</p>
 {% endblock %}

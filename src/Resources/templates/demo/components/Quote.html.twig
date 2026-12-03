@@ -65,4 +65,24 @@
 &lt;/twig:UxDsfr:Quote&gt;" %}
         <pre class="language-twig language-haml"><code>{{ code|raw }}</code></pre>
     </div>
+
+<h2 class="fr-h3 fr-mt-8v">Options</h2>
+<div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Options de Quote</caption><thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Défaut</th><th scope="col">Valeurs autorisées</th></tr></thead><tbody>
+<tr><td><code>author</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
+<tr><td><code>sources</code></td><td><code>array</code></td><td><code>[]</code></td><td>—</td></tr>
+<tr><td><code>image</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
+<tr><td><code>image_alt</code></td><td><code>string</code></td><td><code>''</code></td><td>—</td></tr>
+<tr><td><code>color</code></td><td><code>string</code></td><td><code>''</code></td><td>, green-emeraude, green-menthe, blue-ecume, purple-glycine, pink-macaron, yellow-tournesol, orange-terre-battue, brown-cafe-creme, grey</td></tr>
+</tbody></table></div></div></div></div>
+
+<h2 class="fr-h3 fr-mt-8v">Blocs Twig</h2>
+<div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Blocs Twig disponibles</caption><thead><tr><th scope="col">Bloc</th><th scope="col">Usage</th></tr></thead><tbody>
+<tr><td><code>content</code></td><td>Zone personnalisable du template.</td></tr>
+</tbody></table></div></div></div></div>
+
+<h2 class="fr-h3 fr-mt-8v">Attributs HTML</h2>
+<p>Les attributs <code>class</code>, <code>id</code>, <code>aria-*</code> et les attributs de données sont fusionnés avec les attributs DSFR via <code>attributes.defaults(...)</code>.</p>
+
+<h2 class="fr-h3 fr-mt-8v">Snippets de code</h2>
+<p>Voir les exemples Twig ci-dessous pour une utilisation fidèle du composant.</p>
 {% endblock %}

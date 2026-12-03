@@ -12,7 +12,7 @@
 {% endif %}
 {% set items = [
     { 'label': 'Accueil', 'href': '/' },
-    { 'label': 'Documentation', 'href': '#' },
+    { 'label': 'Documentation', 'href': path('dsfr_bootstrap') },
     { 'label': 'Composants', 'href': path('dsfr_components') }
 ] %}
 {% set content %}
@@ -31,3 +31,10 @@
         {{ content }}
     </twig:UxDsfr:Layout:Container>
 {% endblock %}
+{# ‹ stands for < in the snippets: the component lexer would otherwise render <twig: tags #}
+{% macro snippet(code) %}
+    <div class="fr-mt-4v code-snippet">
+        <p><strong>Code snippet</strong></p>
+        <twig:UxDsfr:Highlight><pre><code class="language-html">{{ code|replace({'‹': '<'}) }}</code></pre></twig:UxDsfr:Highlight>
+    </div>
+{% endmacro %}
