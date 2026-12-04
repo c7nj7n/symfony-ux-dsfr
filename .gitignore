@@ -10,3 +10,7 @@
 /.php-cs-fixer.cache
 /.php-cs-fixer.php
 /audits/
+
+# PHPUnit
+/.phpunit.cache/
+/.phpunit.result.cache

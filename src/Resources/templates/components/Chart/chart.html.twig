@@ -5,6 +5,7 @@
 <div id="{{ chartId }}">
     <{{ this.element }} {{ attributes.defaults(this.chartAttributes) }} x="{{ this.x }}" y="{{ this.y }}" name="{{ this.name }}"></{{ this.element }}>
     {% if table %}
+        {% set seriesValues = this.seriesValues %}
         <twig:UxDsfr:Accordion :accordionId="chartId ~ '-data'" class="fr-mt-2w">
             <twig:block name="title">{{ 'chart.data'|trans({}, 'dsfr') }}</twig:block>
             <twig:block name="content">
@@ -12,7 +13,7 @@
                     <twig:block name="thead">
                         <tr>
                             <th scope="col">{{ labelsHeader }}</th>
-                            {% for name in series|keys %}
+                            {% for name in seriesValues|keys %}
                                 <th scope="col">{{ name }}</th>
                             {% endfor %}
                         </tr>
@@ -22,7 +23,7 @@
                             {% set index = loop.index0 %}
                             <tr>
                                 <th scope="row">{{ label }}</th>
-                                {% for values in series %}
+                                {% for values in seriesValues %}
                                     <td>{{ values[index] ?? '' }}</td>
                                 {% endfor %}
                             </tr>
