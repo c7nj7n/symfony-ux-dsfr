@@ -2,17 +2,37 @@
 <div {{ attributes.defaults({'class': 'fr-card ' ~ link_type}) }}>
     <div class="fr-card__body">
         <div class="fr-card__content">
-            <h3 class="fr-card__title">
+            <{{ title_markup }} class="fr-card__title">
                 {% if href %}<a href="{{ href }}">{% endif %}
                     {{ title }}
                 {% if href %}</a>{% endif %}
-            </h3>
-            {% block content %}
-                <p class="fr-card__desc">Description de la carte</p>
-            {% endblock %}
-            {% if file_size or file_type %}
+            </{{ title_markup }}>
+            <{{ desc_markup }} class="fr-card__desc">
+                {% block content %}
+                    Description de la carte
+                {% endblock %}
+            </{{ desc_markup }}>
+            {% if this.hasCardStart %}
+            <div class="fr-card__start">
+                {% if tags %}
+                <ul class="fr-tags-group">
+                    {% for tag in tags %}
+                        <li><span class="fr-tag">{{ tag }}</span></li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+                {% if card_start_details %}
+                <p class="fr-card__detail{% if card_start_details_icon %} fr-icon-{{ card_start_details_icon }}{% endif %}">{{ card_start_details }}</p>
+                {% endif %}
+            </div>
+            {% endif %}
+            {% if this.hasCardEnd %}
             <div class="fr-card__end">
+                {% if file_size or file_type %}
                 <p class="fr-card__detail">{{ {file_type, file_size}|join(' - ') }}</p>
+                {% elseif card_end_details %}
+                <p class="fr-card__detail{% if card_end_details_icon %} fr-icon-{{ card_end_details_icon }}{% endif %}">{{ card_end_details }}</p>
+                {% endif %}
             </div>
             {% endif %}
         </div>

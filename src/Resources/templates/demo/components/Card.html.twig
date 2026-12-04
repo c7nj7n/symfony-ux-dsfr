@@ -12,27 +12,21 @@
     <h2 class="fr-h3 fr-mt-8v">Rendu</h2>
     <div class="fr-mt-4v">
         <div class="fr-mt-2v">
-            <twig:UxDsfr:Card>
-                <p class="fr-card__desc">Description de la carte de base.</p>
-            </twig:UxDsfr:Card>
+            <twig:UxDsfr:Card>Description de la carte de base.</twig:UxDsfr:Card>
         </div>
     </div>
     <div class="fr-mt-4v">
         <p><strong>Code snippet</strong></p>
-        {% set code = "&lt;twig:UxDsfr:Card&gt;
-    &lt;p class=\"fr-card__desc\"&gt;Description de la carte.&lt;/p&gt;
-&lt;/twig:UxDsfr:Card&gt;" %}
+        {% set code = "&lt;twig:UxDsfr:Card&gt;Description de la carte.&lt;/twig:UxDsfr:Card&gt;" %}
             <twig:UxDsfr:Highlight><pre><code class="language-twig">{{ code|raw }}</code></pre></twig:UxDsfr:Highlight>
         </div>
-    </div>
+
     <h2 class="fr-h3 fr-mt-8v">Ajout d'un titre et d'un lien</h2>
     <div class="fr-mt-4v">
         <div class="fr-mt-2v">
             <twig:UxDsfr:Card href="#">
                 {% block card_title %}Ma première carte{% endblock %}
-                {% block content %}
-                    <p class="fr-card__desc">Cette carte possède un titre et un lien.</p>
-                {% endblock %}
+                {% block content %}Cette carte possède un titre et un lien.{% endblock %}
             </twig:UxDsfr:Card>
         </div>
     </div>
@@ -41,9 +35,7 @@
         <div class="code-snippet">
             {% set code = "&lt;twig:UxDsfr:Card href=\"#\" link_type=\"fr-enlarge-link\"&gt;
     {% block card_title %}Ma première carte{% endblock %}
-    {% block content %}
-        &lt;p class=\"fr-card__desc\"&gt;Cette carte possède un titre et un lien.&lt;/p&gt;
-    {% endblock %}
+    {% block content %}Cette carte possède un titre et un lien.{% endblock %}
 &lt;/twig:UxDsfr:Card&gt;" %}
             <twig:UxDsfr:Highlight><pre><code class="language-twig">{{ code|raw }}</code></pre></twig:UxDsfr:Highlight>
         </div>
@@ -57,9 +49,7 @@
                 card_header="/bundles/symfonyuxdsfr/images/placeholder.16x9.png"
                 card_header_alt="Description de l'image">
                 {% block card_title %}Carte avec illustration{% endblock %}
-                {% block content %}
-                    <p class="fr-card__desc">Cette carte possède une image d'illustration en en-tête.</p>
-                {% endblock %}
+                {% block content %}Cette carte possède une image d'illustration en en-tête.{% endblock %}
             </twig:UxDsfr:Card>
         </div>
     </div>
@@ -71,9 +61,7 @@
     card_header=\"/path/to/image.jpg\"
     card_header_alt=\"Description de l'image\"&gt;
     {% block card_title %}Titre de la carte{% endblock %}
-    {% block content %}
-        &lt;p class=\"fr-card__desc\"&gt;Description du contenu.&lt;/p&gt;
-    {% endblock %}
+    {% block content %}Description du contenu.{% endblock %}
 &lt;/twig:UxDsfr:Card&gt;" %}
             <twig:UxDsfr:Highlight><pre><code class="language-twig">{{ code|raw }}</code></pre></twig:UxDsfr:Highlight>
         </div>
@@ -88,9 +76,7 @@
                 card_header_alt="Description de l'image"
                 :horizontal="true">
                 {% block card_title %}Carte horizontale avec illustration{% endblock %}
-                {% block content %}
-                    <p class="fr-card__desc">Cette carte est affichée en mode horizontal avec une image d'illustration.</p>
-                {% endblock %}
+                {% block content %}Cette carte est affichée en mode horizontal avec une image d'illustration.{% endblock %}
             </twig:UxDsfr:Card>
         </div>
     </div>
@@ -103,9 +89,7 @@
     card_header_alt=\"Description de l'image\"
     :horizontal=\"true\"&gt;
     {% block card_title %}Carte horizontale avec illustration{% endblock %}
-    {% block content %}
-        &lt;p class=\"fr-card__desc\"&gt;Description du contenu.&lt;/p&gt;
-    {% endblock %}
+    {% block content %}Description du contenu.{% endblock %}
 &lt;/twig:UxDsfr:Card&gt;" %}
             <twig:UxDsfr:Highlight><pre><code class="language-twig">{{ code|raw }}</code></pre></twig:UxDsfr:Highlight>
         </div>
@@ -121,9 +105,7 @@
                 file_type="PDF"
                 file_size="2.5 MB">
                 {% block card_title %}Document à télécharger{% endblock %}
-                {% block content %}
-                    <p class="fr-card__desc">Téléchargez ce document important.</p>
-                {% endblock %}
+                {% block content %}Téléchargez ce document important.{% endblock %}
             </twig:UxDsfr:Card>
         </div>
     </div>
@@ -138,15 +120,75 @@
     file_type=\"PDF\"
     file_size=\"2.5 MB\"&gt;
     {% block card_title %}Carte de type téléchargement{% endblock %}
-    {% block content %}
-        &lt;p class=\"fr-card__desc\"&gt;Description du contenu.&lt;/p&gt;
-    {% endblock %}
+    {% block content %}Description du contenu.{% endblock %}
 &lt;/twig:UxDsfr:Card&gt;" %}
             <twig:UxDsfr:Highlight><pre><code class="language-twig">{{ code|raw }}</code></pre></twig:UxDsfr:Highlight>
         </div>
     </div>
-    <h2 class="fr-h3 fr-mt-8v">Exemple d'une grille de cartes</h2>
 
+    <h2 class="fr-h3 fr-mt-8v">Carte avec des options de début et fin de carte</h2>
+    <div class="fr-mt-4v">
+        <div class="fr-mt-2v">
+            <twig:UxDsfr:Card
+                href="#"
+                card_header="/bundles/symfonyuxdsfr/images/placeholder.16x9.png"
+                card_start_details="Détail de début de carte"
+                card_start_details_icon="info-fill"
+                card_end_details="Détail de fin de carte"
+                card_end_details_icon="download-fill">
+                {% block card_title %}Carte avec options de début et fin{% endblock %}
+                {% block content %}Des icônes ont également été ajoutés.{% endblock %}
+            </twig:UxDsfr:Card>
+        </div>
+    </div>
+    <div class="fr-mt-4v">
+        <p><strong>Code snippet</strong></p>
+        <div class="code-snippet">
+            {% set code = "&lt;twig:UxDsfr:Card
+    href=\"#\"
+    card_header=\"/path/to/image.jpg\"
+    card_header_alt=\"Description de l'image\"
+    card_start_details=\"Détail de début de carte\"
+    card_start_details_icon=\"info-fill\"
+    card_end_details=\"Détail de fin de carte\"
+    card_end_details_icon=\"download-fill\"&gt;
+    {% block card_title %}Carte avec options de début et fin{% endblock %}
+    {% block content %}Description du contenu.{% endblock %}
+&lt;/twig:UxDsfr:Card&gt;" %}
+            <twig:UxDsfr:Highlight><pre><code class="language-twig">{{ code|raw }}</code></pre></twig:UxDsfr:Highlight>
+        </div>
+    </div>
+
+    <h2 class="fr-h3 fr-mt-8v">Carte avec tags</h2>
+    <div class="fr-mt-4v">
+        <div class="fr-mt-2v">
+            {% set tags = ['Tag 1', 'Tag 2'] %}
+            <twig:UxDsfr:Card
+                href="#"
+                card_header="/bundles/symfonyuxdsfr/images/placeholder.16x9.png"
+                :tags="tags">
+                {% block card_title %}Carte avec tags{% endblock %}
+                {% block content %}Description du contenu.{% endblock %}
+            </twig:UxDsfr:Card>
+        </div>
+    </div>
+    <div class="fr-mt-4v">
+        <p><strong>Code snippet</strong></p>
+        <div class="code-snippet">
+            {% set code = "{% set tags = ['Tag 1', 'Tag 2'] %}
+&lt;twig:UxDsfr:Card
+    href=\"#\"
+    card_header=\"/path/to/image.jpg\"
+    card_header_alt=\"Description de l'image\"
+    :tags=\"tags\"&gt;
+    {% block card_title %}Carte avec tags{% endblock %}
+    {% block content %}Description du contenu.{% endblock %}
+&lt;/twig:UxDsfr:Card&gt;" %}
+            <twig:UxDsfr:Highlight><pre><code class="language-twig">{{ code|raw }}</code></pre></twig:UxDsfr:Highlight>
+        </div>
+    </div>
+
+    <h2 class="fr-h3 fr-mt-8v">Exemple d'une grille de cartes</h2>
     <div class="fr-mt-4v">
         <div class="fr-mt-2v fr-grid-row fr-grid-row--gutters">
             <div class="fr-col-12 fr-col-md-4">
@@ -154,9 +196,7 @@
                   card_header="/bundles/symfonyuxdsfr/images/placeholder.16x9.png"
                   card_header_alt="Description de l'image">
                     {% block card_title %}Carte 1{% endblock %}
-                    {% block content %}
-                        <p class="fr-card__desc">Première colonne de contenu.</p>
-                    {% endblock %}
+                    {% block content %}Première colonne de contenu.{% endblock %}
                 </twig:UxDsfr:Card>
             </div>
             <div class="fr-col-12 fr-col-md-4">
@@ -164,9 +204,7 @@
                   card_header="/bundles/symfonyuxdsfr/images/placeholder.16x9.png"
                   card_header_alt="Description de l'image">
                     {% block card_title %}Carte 2{% endblock %}
-                    {% block content %}
-                        <p class="fr-card__desc">Deuxième colonne de contenu.</p>
-                    {% endblock %}
+                    {% block content %}Deuxième colonne de contenu.{% endblock %}
                 </twig:UxDsfr:Card>
             </div>
             <div class="fr-col-12 fr-col-md-4">
@@ -174,36 +212,68 @@
                   card_header="/bundles/symfonyuxdsfr/images/placeholder.16x9.png"
                   card_header_alt="Description de l'image">
                     {% block card_title %}Carte 3{% endblock %}
-                    {% block content %}
-                        <p class="fr-card__desc">Troisième colonne de contenu.</p>
-                    {% endblock %}
+                    {% block content %}Troisième colonne de contenu.{% endblock %}
                 </twig:UxDsfr:Card>
             </div>
         </div>
     </div>
+
+    <h2 class="fr-h3 fr-mt-8v">Options</h2>
+    <div class="fr-table fr-mt-4v">
+        <div class="fr-table__wrapper">
+            <div class="fr-table__container">
+                <div class="fr-table__content">
+                    <table>
+                        <caption>Options de Card</caption>
+                        <thead>
+                            <tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Défaut</th><th scope="col">Valeurs autorisées</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>href</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
+                            <tr><td><code>card_header</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
+                            <tr><td><code>card_header_alt</code></td><td><code>string</code></td><td><code>''</code></td><td>—</td></tr>
+                            <tr><td><code>link_type</code></td><td><code>string</code></td><td><code>'fr-enlarge-link'</code></td><td>—</td></tr>
+                            <tr><td><code>horizontal</code></td><td><code>bool</code></td><td><code>false</code></td><td>—</td></tr>
+                            <tr><td><code>download</code></td><td><code>bool</code></td><td><code>false</code></td><td>—</td></tr>
+                            <tr><td><code>file_size</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
+                            <tr><td><code>file_type</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
+                            <tr><td><code>title_markup</code></td><td><code>string</code></td><td><code>'h3'</code></td><td><code>h2, h3, h4, h5, h6</code></td></tr>
+                            <tr><td><code>desc_markup</code></td><td><code>string</code></td><td><code>'p'</code></td><td><code>p, div</code></td></tr>
+                            <tr><td><code>tags</code></td><td><code>?array</code></td><td><code>null</code></td><td>—</td></tr>
+                            <tr><td><code>card_start_details</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
+                            <tr><td><code>card_start_details_icon</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
+                            <tr><td><code>card_end_details</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
+                            <tr><td><code>card_end_details_icon</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <h2 class="fr-h3 fr-mt-8v">Blocs Twig</h2>
+    <div class="fr-table fr-mt-4v">
+        <div class="fr-table__wrapper">
+            <div class="fr-table__container">
+                <div class="fr-table__content">
+                    <table>
+                        <caption>Blocs Twig disponibles</caption>
+                        <thead>
+                            <tr><th scope="col">Bloc</th><th scope="col">Usage</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>card_title</code></td><td>Zone personnalisable du template.</td></tr>
+                            <tr><td><code>content</code></td><td>Zone personnalisable du template.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="fr-h3 fr-mt-8v">Attributs HTML</h2>
+    <p>Les attributs <code>class</code>, <code>id</code>, <code>aria-*</code> et les attributs de données sont fusionnés avec les attributs DSFR via <code>attributes.defaults(...)</code>.</p>
+
+    <h2 class="fr-h3 fr-mt-8v">Snippets de code</h2>
+    <p>Voir les exemples Twig ci-dessous pour une utilisation fidèle du composant.</p>
 </div>
-
-<h2 class="fr-h3 fr-mt-8v">Options</h2>
-<div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Options de Card</caption><thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Défaut</th><th scope="col">Valeurs autorisées</th></tr></thead><tbody>
-<tr><td><code>href</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
-<tr><td><code>card_header</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
-<tr><td><code>card_header_alt</code></td><td><code>string</code></td><td><code>''</code></td><td>—</td></tr>
-<tr><td><code>link_type</code></td><td><code>string</code></td><td><code>'fr-enlarge-link'</code></td><td>—</td></tr>
-<tr><td><code>horizontal</code></td><td><code>bool</code></td><td><code>false</code></td><td>—</td></tr>
-<tr><td><code>download</code></td><td><code>bool</code></td><td><code>false</code></td><td>—</td></tr>
-<tr><td><code>file_size</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
-<tr><td><code>file_type</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
-</tbody></table></div></div></div></div>
-
-<h2 class="fr-h3 fr-mt-8v">Blocs Twig</h2>
-<div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Blocs Twig disponibles</caption><thead><tr><th scope="col">Bloc</th><th scope="col">Usage</th></tr></thead><tbody>
-<tr><td><code>card_title</code></td><td>Zone personnalisable du template.</td></tr>
-<tr><td><code>content</code></td><td>Zone personnalisable du template.</td></tr>
-</tbody></table></div></div></div></div>
-
-<h2 class="fr-h3 fr-mt-8v">Attributs HTML</h2>
-<p>Les attributs <code>class</code>, <code>id</code>, <code>aria-*</code> et les attributs de données sont fusionnés avec les attributs DSFR via <code>attributes.defaults(...)</code>.</p>
-
-<h2 class="fr-h3 fr-mt-8v">Snippets de code</h2>
-<p>Voir les exemples Twig ci-dessous pour une utilisation fidèle du composant.</p>
 {% endblock %}
