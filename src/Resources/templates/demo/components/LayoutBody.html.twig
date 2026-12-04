@@ -11,7 +11,7 @@
 <h2 class="fr-h3">Layout:Body</h2>
 
     <div class="fr-mt-4v">
-        <h3 class="fr-h4">Rendu</h3>
+        <h2 class="fr-h3 fr-mt-8v">Rendu</h2>
         <p>Le composant <code>Layout:Body</code> est le conteneur principal de la zone de contenu d'une page. Il expose les propriétés <code>id</code> et <code>role</code> (défauts : <code>content</code> / <code>main</code>) et accepte les attributs HTML usuels (classes, aria, ...).</p>
 
         <div class="fr-mt-2v">
@@ -45,5 +45,19 @@
             <pre><code class="language-html">{{ code2|raw }}</code></pre>
         </div>
     </div>
-{% endblock %}
 
+<h2 class="fr-h3 fr-mt-8v">Snippets de code</h2>
+<p>Voir les exemples Twig ci-dessous pour une utilisation fidèle du composant.</p>
+
+<h2 class="fr-h3 fr-mt-8v">Options</h2>
+<div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Options de Layout:Body</caption><thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Défaut</th><th scope="col">Valeurs autorisées</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td><code>string</code></td><td><code>'content'</code></td><td>—</td></tr>
+<tr><td><code>role</code></td><td><code>string</code></td><td><code>'main'</code></td><td>—</td></tr>
+</tbody></table></div></div></div></div>
+
+<h2 class="fr-h3 fr-mt-8v">Blocs Twig</h2>
+<p>Aucun bloc Twig public supplémentaire n’est déclaré par ce composant.</p>
+
+<h2 class="fr-h3 fr-mt-8v">Attributs HTML</h2>
+<p>Les attributs <code>class</code>, <code>id</code>, <code>aria-*</code> et les attributs de données sont fusionnés avec les attributs DSFR via <code>attributes.defaults(...)</code>.</p>
+{% endblock %}

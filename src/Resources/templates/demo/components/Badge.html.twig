@@ -1,105 +1,83 @@
-{% extends "@UxDsfr/demo/components.html.twig" %}
-
+{% extends '@UxDsfr/demo/components.html.twig' %}
 {% block text_content %}
-    <h1 class="fr-h1">Badge</h1>
-    <div class="fr-mt-4v">
-        <twig:UxDsfr:Callout color="blue-ecume">
-            <p class="fr-mb-0">Le composant <code>Badge</code> met en avant un statut, une catégorie ou une information courte avec une couleur codifiée.</p>
-        </twig:UxDsfr:Callout>
-    </div>
-
-    <div class="fr-mt-4v">
-        <h2 class="fr-h2">Types</h2>
-        <h3 class="fr-h4">Rendu</h3>
-        <div class="fr-mt-4v">
-            <div class="fr-mt-2v">
-                <twig:UxDsfr:Badge type="info" content="Info"/>
-                <twig:UxDsfr:Badge type="warning" content="Warning"/>
-                <twig:UxDsfr:Badge type="error" content="Error"/>
-                <twig:UxDsfr:Badge type="success" content="Success"/>
-                <twig:UxDsfr:Badge type="new" content="New"/>
-                <twig:UxDsfr:Badge :type="null" content="Neutre"/>
-            </div>
-        </div>
-        <div class="fr-mt-4v">
-            <p><strong>Code snippet</strong></p>
-            {% set code3 = "&lt;twig:UxDsfr:Badge type=\"info\" content=\"Info\" /&gt;
-&lt;twig:UxDsfr:Badge type=\"warning\" content=\"Warning\" /&gt;
-&lt;twig:UxDsfr:Badge type=\"error\" content=\"Error\" /&gt;
-&lt;twig:UxDsfr:Badge type=\"success\" content=\"Success\" /&gt;
-&lt;twig:UxDsfr:Badge type=\"new\" content=\"New\" /&gt;
-&lt;twig:UxDsfr:Badge :type=\"null\" content=\"Neutre\" /&gt;" %}
-            <twig:UxDsfr:Highlight>
-                <pre><code class="language-html">{{ code3|raw }}</code></pre>
-            </twig:UxDsfr:Highlight>
-        </div>
-        <h2 class="fr-h2">Tailles</h2>
-        <div class="fr-mt-4v">
-            <div class="fr-mt-2v">
-                <twig:UxDsfr:Badge size="sm" content="Small"/>
-                <twig:UxDsfr:Badge size="md" content="Medium"/>
-            </div>
-        </div>
-        <div class="fr-mt-4v">
-            <p><strong>Code snippet</strong></p>
-            {% set code4 = "&lt;twig:UxDsfr:Badge size=\"sm\" content=\"Small\" /&gt;
-&lt;twig:UxDsfr:Badge size=\"md\" content=\"Medium\" /&gt;" %}
-            <twig:UxDsfr:Highlight>
-                <pre><code class="language-html">{{ code4|raw }}</code></pre>
-            </twig:UxDsfr:Highlight>
-        </div>
-        <h2 class="fr-h2">Sans icône</h2>
-        <div class="fr-mt-4v">
-            <div class="fr-mt-2v">
-                <twig:UxDsfr:Badge type="success" :icon="false" content="Succès"/>
-            </div>
-        </div>
-        <div class="fr-mt-4v">
-            <p><strong>Code snippet</strong></p>
-            {% set code5 = "&lt;twig:UxDsfr:Badge type=\"success\" :icon=\"false\" content=\"Succès\" /&gt;" %}
-            <twig:UxDsfr:Highlight>
-                <pre><code class="language-html">{{ code5|raw }}</code></pre>
-            </twig:UxDsfr:Highlight>
-        </div>
-        <h2 class="fr-h2">Couleurs d’accentuation</h2>
-        <p><code>color</code> remplace le type système.</p>
-        <div class="fr-mt-4v">
-            <div class="fr-mt-2v">
-                <twig:UxDsfr:Badge color="green-menthe" content="Green menthe"/>
-                <twig:UxDsfr:Badge color="purple-glycine" content="Purple glycine"/>
-            </div>
-        </div>
-        <div class="fr-mt-4v">
-            <p><strong>Code snippet</strong></p>
-            {% set code6 = "&lt;twig:UxDsfr:Badge color=\"green-menthe\" content=\"Green menthe\" /&gt;" %}
-            <twig:UxDsfr:Highlight>
-                <pre><code class="language-html">{{ code6|raw }}</code></pre>
-            </twig:UxDsfr:Highlight>
-        </div>
-        <h2 class="fr-h2">Balise</h2>
-        <p>Le badge est un <code>&lt;p&gt;</code> ; <code>tag="span"</code> le place dans un lien, une cellule de tableau ou un groupe de badges.</p>
-        <h2 class="fr-h2">Groupe de badges</h2>
-        <p>Plusieurs badges ensemble vont dans un <code>Badge:Group</code>, un badge par <code>&lt;li&gt;</code> ; <code>size="sm"</code> sur le groupe réduit tous ses badges.</p>
-        <div class="fr-mt-4v">
-            <twig:UxDsfr:Badge:Group>
-                <li><twig:UxDsfr:Badge tag="span" type="info" content="Badge 1"/></li>
-                <li><twig:UxDsfr:Badge tag="span" type="success" content="Badge 2"/></li>
-            </twig:UxDsfr:Badge:Group>
-            <twig:UxDsfr:Badge:Group size="sm">
-                <li><twig:UxDsfr:Badge tag="span" type="info" content="Badge 1"/></li>
-                <li><twig:UxDsfr:Badge tag="span" type="success" content="Badge 2"/></li>
-            </twig:UxDsfr:Badge:Group>
-        </div>
-        <div class="fr-mt-4v">
-            <p><strong>Code snippet</strong></p>
-            {% set code7 = "&lt;twig:UxDsfr:Badge:Group size=\"sm\"&gt;
-    &lt;li&gt;&lt;twig:UxDsfr:Badge tag=\"span\" type=\"info\" content=\"Badge 1\" /&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;twig:UxDsfr:Badge tag=\"span\" type=\"success\" content=\"Badge 2\" /&gt;&lt;/li&gt;
-&lt;/twig:UxDsfr:Badge:Group&gt;" %}
-            <twig:UxDsfr:Highlight>
-                <pre><code class="language-html">{{ code7|raw }}</code></pre>
-            </twig:UxDsfr:Highlight>
-        </div>
-    </div>
+<h1 class="fr-h1">Badge</h1>
+<div class="fr-mt-4v"><twig:UxDsfr:Callout color="blue-ecume"><p class="fr-mb-0">Valoriser une information courte liée à un élément précis du contenu.</p></twig:UxDsfr:Callout></div>
+<h2 class="fr-h3 fr-mt-8v">Rendu</h2>
+<div class="fr-mt-4v"><twig:UxDsfr:Badge content="Badge neutre" :type="null" /></div>
+<h2 class="fr-h3 fr-mt-8v">Snippets de code</h2>
+<h3 class="fr-h5 fr-mt-6v">Badge neutre</h3>
+<twig:UxDsfr:Highlight><pre><code class="language-html">&lt;twig:UxDsfr:Badge content="Badge neutre" :type="null" /&gt;</code></pre></twig:UxDsfr:Highlight>
+<h3 class="fr-h5 fr-mt-6v">Badges système</h3>
+<div class="fr-mt-4v">
+    <twig:UxDsfr:Badge type="info" content="Information" />
+    <twig:UxDsfr:Badge type="success" content="Succès" />
+    <twig:UxDsfr:Badge type="warning" content="Avertissement" />
+    <twig:UxDsfr:Badge type="error" content="Erreur" />
+    <twig:UxDsfr:Badge type="new" content="Nouveauté" />
+</div>
+<twig:UxDsfr:Highlight><pre><code class="language-html">&lt;twig:UxDsfr:Badge type="info" content="Information" /&gt;
+&lt;twig:UxDsfr:Badge type="success" content="Succès" /&gt;
+&lt;twig:UxDsfr:Badge type="warning" content="Avertissement" /&gt;
+&lt;twig:UxDsfr:Badge type="error" content="Erreur" /&gt;
+&lt;twig:UxDsfr:Badge type="new" content="Nouveauté" /&gt;</code></pre></twig:UxDsfr:Highlight>
+<h3 class="fr-h5 fr-mt-6v">Tailles</h3>
+<div class="fr-mt-4v">
+    <twig:UxDsfr:Badge size="sm" content="Petit badge" />
+    <twig:UxDsfr:Badge size="md" content="Badge moyen" />
+</div>
+<twig:UxDsfr:Highlight><pre><code class="language-html">&lt;twig:UxDsfr:Badge size="sm" content="Petit badge" /&gt;
+&lt;twig:UxDsfr:Badge size="md" content="Badge moyen" /&gt;</code></pre></twig:UxDsfr:Highlight>
+<h3 class="fr-h5 fr-mt-6v">Sans icône</h3>
+<div class="fr-mt-4v"><twig:UxDsfr:Badge type="success" :icon="false" content="Succès" /></div>
+<twig:UxDsfr:Highlight><pre><code class="language-html">&lt;twig:UxDsfr:Badge type="success" :icon="false" content="Succès" /&gt;</code></pre></twig:UxDsfr:Highlight>
+<h3 class="fr-h5 fr-mt-6v">Couleurs d’accentuation</h3>
+<div class="fr-mt-4v">
+    <twig:UxDsfr:Badge color="green-menthe" content="Vert menthe" />
+    <twig:UxDsfr:Badge color="purple-glycine" content="Violet glycine" />
+</div>
+<twig:UxDsfr:Highlight><pre><code class="language-html">&lt;twig:UxDsfr:Badge color="green-menthe" content="Vert menthe" /&gt;
+&lt;twig:UxDsfr:Badge color="purple-glycine" content="Violet glycine" /&gt;</code></pre></twig:UxDsfr:Highlight>
+<h3 class="fr-h5 fr-mt-6v">Troncature avec ellipse</h3>
+<div class="fr-mt-4v"><twig:UxDsfr:Badge :ellipsis="true" content="Texte très long tronqué dans le badge" /></div>
+<twig:UxDsfr:Highlight><pre><code class="language-html">&lt;twig:UxDsfr:Badge :ellipsis="true" content="Texte très long tronqué dans le badge" /&gt;</code></pre></twig:UxDsfr:Highlight>
+<h3 class="fr-h5 fr-mt-6v">Groupe de badges</h3>
+<p>Plusieurs badges ensemble vont dans un <code>Badge:Group</code>, un badge par <code>&lt;li&gt;</code> ; <code>size="sm"</code> sur le groupe réduit tous ses badges.</p>
+<div class="fr-mt-4v">
+    <twig:UxDsfr:Badge:Group>
+        <li><twig:UxDsfr:Badge tag="span" type="info" content="Badge 1" /></li>
+        <li><twig:UxDsfr:Badge tag="span" type="success" content="Badge 2" /></li>
+    </twig:UxDsfr:Badge:Group>
+    <twig:UxDsfr:Badge:Group size="sm">
+        <li><twig:UxDsfr:Badge tag="span" type="info" content="Badge 1" /></li>
+        <li><twig:UxDsfr:Badge tag="span" type="success" content="Badge 2" /></li>
+    </twig:UxDsfr:Badge:Group>
+</div>
+<twig:UxDsfr:Highlight><pre><code class="language-html">&lt;twig:UxDsfr:Badge:Group size="sm"&gt;
+    &lt;li&gt;&lt;twig:UxDsfr:Badge tag="span" type="info" content="Badge 1" /&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;twig:UxDsfr:Badge tag="span" type="success" content="Badge 2" /&gt;&lt;/li&gt;
+&lt;/twig:UxDsfr:Badge:Group&gt;</code></pre></twig:UxDsfr:Highlight>
+<h2 class="fr-h3 fr-mt-8v">Options</h2>
+<div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Options de Badge</caption><thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Défaut</th><th scope="col">Valeurs autorisées</th></tr></thead><tbody>
+<tr><td><code>type</code></td><td><code>?string</code></td><td><code>'info'</code></td><td>info, warning, error, success, new, null</td></tr>
+<tr><td><code>color</code></td><td><code>?string</code></td><td><code>null</code></td><td>green-tilleul-verveine, green-bourgeon, green-emeraude, green-menthe, green-archipel, blue-ecume, blue-cumulus, purple-glycine, pink-macaron, pink-tuile, yellow-tournesol, yellow-moutarde, orange-terre-battue, brown-cafe-creme, brown-caramel, brown-opera, beige-gris-galet</td></tr>
+<tr><td><code>size</code></td><td><code>string</code></td><td><code>'md'</code></td><td>sm, md</td></tr>
+<tr><td><code>icon</code></td><td><code>bool</code></td><td><code>true</code></td><td>—</td></tr>
+<tr><td><code>ellipsis</code></td><td><code>bool</code></td><td><code>false</code></td><td>—</td></tr>
+<tr><td><code>tag</code></td><td><code>string</code></td><td><code>'p'</code></td><td>p, span</td></tr>
+<tr><td><code>content</code></td><td><code>string</code></td><td><code>''</code></td><td>—</td></tr>
+</tbody></table></div></div></div></div>
+<div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Options de Badge:Group</caption><thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Défaut</th><th scope="col">Valeurs autorisées</th></tr></thead><tbody>
+<tr><td><code>size</code></td><td><code>string</code></td><td><code>'md'</code></td><td>sm, md</td></tr>
+</tbody></table></div></div></div></div>
+<h2 class="fr-h3 fr-mt-8v">Blocs Twig</h2>
+<div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Blocs Twig disponibles</caption><thead><tr><th scope="col">Bloc</th><th scope="col">Usage</th></tr></thead><tbody><tr><td><code>content</code></td><td>Contenu personnalisé du badge ; pour <code>Badge:Group</code>, ses <code>&lt;li&gt;</code>.</td></tr></tbody></table></div></div></div></div>
+<h2 class="fr-h3 fr-mt-8v">Accessibilité</h2>
+<ul>
+    <li>Par défaut, le badge utilise une balise <code>&lt;p&gt;</code> lorsqu’il est seul.</li>
+    <li>Utiliser <code>tag="span"</code> lorsqu’il se trouve dans un élément déjà structuré, comme une liste ou une cellule de tableau.</li>
+    <li>Le texte du badge porte l’information ; l’icône des badges système est décorative.</li>
+    <li>Structurer plusieurs badges dans une liste <code>fr-badges-group</code> : <code>Badge:Group</code> la rend.</li>
+</ul>
+<h2 class="fr-h3 fr-mt-8v">Attributs HTML</h2>
+<p>Les attributs <code>class</code>, <code>id</code>, <code>aria-*</code> et les attributs de données sont fusionnés avec les attributs DSFR via <code>attributes.defaults(...)</code>.</p>
 {% endblock %}
-

@@ -9,7 +9,7 @@
     </div>
 
 <div class="fr-mt-4v">
-        <h3 class="fr-h4">Rendu</h3>
+        <h2 class="fr-h3 fr-mt-8v">Rendu</h2>
         <div class="fr-mt-4v">
             {# Exemple de fil d'Ariane avec plusieurs éléments, le dernier élément est la page courante #}
             {% set items = [
@@ -23,7 +23,7 @@
     </div>
 
     <div class="fr-mt-4v">
-        <h3 class="fr-h4">Exemples de code</h3>
+        <h2 class="fr-h3 fr-mt-8v">Snippets de code</h2>
 
         <div class="code-snippet">
             <h4 class="fr-h5">Twig (tag)</h4>
@@ -45,5 +45,16 @@
             <pre><code class="language-html">{{ code_id|raw }}</code></pre>
         </div>
     </div>
-{% endblock %}
 
+<h2 class="fr-h3 fr-mt-8v">Options</h2>
+<div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Options de Breadcrumb</caption><thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Défaut</th><th scope="col">Valeurs autorisées</th></tr></thead><tbody>
+<tr><td><code>items</code></td><td><code>array</code></td><td><code>[]</code></td><td>—</td></tr>
+<tr><td><code>id</code></td><td><code>string</code></td><td><code>'breadcrumb'</code></td><td>—</td></tr>
+</tbody></table></div></div></div></div>
+
+<h2 class="fr-h3 fr-mt-8v">Attributs HTML</h2>
+<p>Les attributs <code>class</code>, <code>id</code>, <code>aria-*</code> et les attributs de données sont fusionnés avec les attributs DSFR via <code>attributes.defaults(...)</code>.</p>
+
+<h2 class="fr-h3 fr-mt-8v">Blocs Twig</h2>
+<p>Aucun bloc Twig public supplémentaire n’est déclaré par ce composant.</p>
+{% endblock %}

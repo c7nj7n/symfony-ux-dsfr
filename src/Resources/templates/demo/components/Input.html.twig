@@ -1,0 +1,43 @@
+{% extends '@UxDsfr/demo/components.html.twig' %}
+
+{% block text_content %}
+    <h1 class="fr-h1">Input</h1>
+
+    <div class="fr-mt-4v">
+        <twig:UxDsfr:Callout color="blue-ecume">
+            <p class="fr-mb-0">Le composant <code>Input</code> produit un champ de saisie accessible avec les classes et états du DSFR.</p>
+        </twig:UxDsfr:Callout>
+    </div>
+
+    <h2 class="fr-h3 fr-mt-8v">Exemples</h2>
+    <h3 class="fr-h4 fr-mt-6v">Rendu</h3>
+    <div class="fr-mt-4v">
+        <twig:UxDsfr:Input name="email" id="email-demo" type="email" label="Adresse électronique" placeholder="prenom@example.fr">
+            {% block help %}Exemple : prenom@example.fr{% endblock %}
+        </twig:UxDsfr:Input>
+    </div>
+
+    <h4 class="fr-h5 fr-mt-6v">Snippet de code</h4>
+    {% set code = '&lt;twig:UxDsfr:Input name="email" id="email-demo" type="email" label="Adresse électronique" placeholder="prenom@example.fr"&gt;
+    {% block help %}Exemple : prenom@example.fr{% endblock %}
+&lt;/twig:UxDsfr:Input&gt;' %}
+    <twig:UxDsfr:Highlight><pre><code class="language-html">{{ code|raw }}</code></pre></twig:UxDsfr:Highlight>
+
+    <h2 class="fr-h3 fr-mt-8v">Options</h2>
+    <div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Options de Input</caption><thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Défaut</th><th scope="col">Valeurs autorisées</th></tr></thead><tbody>
+    <tr><td><code>name</code></td><td><code>string</code></td><td><code>''</code></td><td>—</td></tr>
+    <tr><td><code>id</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
+    <tr><td><code>type</code></td><td><code>string</code></td><td><code>'text'</code></td><td>text, email, password, search, tel, url, number</td></tr>
+    <tr><td><code>value</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
+    <tr><td><code>label</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
+    <tr><td><code>placeholder</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
+    </tbody></table></div></div></div></div>
+
+    <h2 class="fr-h3 fr-mt-8v">Blocs Twig</h2>
+    <div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Blocs Twig disponibles</caption><thead><tr><th scope="col">Bloc</th><th scope="col">Usage</th></tr></thead><tbody>
+    <tr><td><code>help</code></td><td>Texte d’aide associé au champ.</td></tr>
+    </tbody></table></div></div></div></div>
+
+    <h2 class="fr-h3 fr-mt-8v">Attributs HTML</h2>
+    <p>Les attributs <code>class</code>, <code>id</code>, <code>aria-*</code> et les attributs de données sont fusionnés avec les attributs DSFR via <code>attributes.defaults(...)</code>.</p>
+{% endblock %}

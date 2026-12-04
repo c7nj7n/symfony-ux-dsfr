@@ -181,4 +181,34 @@ class ComponentsDemoController extends AbstractController
     {
         return $this->render('@UxDsfr/demo/components/Tile.html.twig');
     }
+
+    #[Route('/Dropdown', '_Dropdown')]
+    public function Dropdown()
+    {
+        return $this->render('@UxDsfr/demo/components/Dropdown.html.twig');
+    }
+
+    #[Route('/Input', '_Input')]
+    public function Input()
+    {
+        return $this->render('@UxDsfr/demo/components/Input.html.twig');
+    }
+
+    #[Route('/Link', '_Link')]
+    public function Link()
+    {
+        return $this->render('@UxDsfr/demo/components/Link.html.twig');
+    }
+
+    #[Route('/Tooltip', '_Tooltip')]
+    public function Tooltip()
+    {
+        return $this->render('@UxDsfr/demo/components/Tooltip.html.twig');
+    }
+
+    #[Route('/Skiplinks', '_Skiplinks')]
+    public function Skiplinks()
+    {
+        return $this->render('@UxDsfr/demo/components/Skiplinks.html.twig');
+    }
 }

@@ -55,7 +55,8 @@ Run these before pushing (see `.github/copilot-instructions.md` for the Docker v
 ```bash
 composer install && npm install
 vendor/bin/php-cs-fixer fix --dry-run --diff
-vendor/bin/phpstan analyse src
+vendor/bin/phpstan analyse src tests
+vendor/bin/phpunit
 npx encore production   # if you changed anything in src/Resources/assets
 ```
 

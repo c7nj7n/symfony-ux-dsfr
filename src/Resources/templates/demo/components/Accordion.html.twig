@@ -1,5 +1,5 @@
 {% extends "@UxDsfr/demo/components.html.twig" %}
-
+{% from '@UxDsfr/demo/components.html.twig' import snippet %}
 {% block text_content %}
     <h1 class="fr-h1">Accordion</h1>
     <div class="fr-mt-4v">
@@ -7,35 +7,51 @@
             <p class="fr-mb-0">Le composant <code>Accordion</code> permet de regrouper plusieurs sections d’information dans un ensemble pliable et lisible.</p>
         </twig:UxDsfr:Callout>
     </div>
+    <h2 class="fr-h3">Exemples</h2>
+    <h3 class="fr-h4">Rendu</h3>
+    <twig:UxDsfr:Accordion:Group>
+        <twig:UxDsfr:Accordion>
+            {% block title %}Section 1{% endblock %}
+            {% block content %}
+                Contenu de la première section de l'accordéon.
+            {% endblock %}
+        </twig:UxDsfr:Accordion>
+        <twig:UxDsfr:Accordion>
+            {% block title %}Section 2{% endblock %}
+            {% block content %}
+                Contenu de la deuxième section de l'accordéon.
+            {% endblock %}
+        </twig:UxDsfr:Accordion>
+        <twig:UxDsfr:Accordion :expanded="true">
+            {% block title %}Section 3 (expanded){% endblock %}
+            {% block content %}
+                Cette section est déjà ouverte par défaut.
+            {% endblock %}
+        </twig:UxDsfr:Accordion>
+    </twig:UxDsfr:Accordion:Group>
+    {{ snippet('‹twig:UxDsfr:Accordion:Group>
+        ‹twig:UxDsfr:Accordion>
+            {% block title %}Section 1{% endblock %}
+            {% block content %}
+                Contenu de la première section de l accordéon.
+    {% endblock %}
+    ‹/twig:UxDsfr:Accordion>
+    ‹twig:UxDsfr:Accordion>
+        {% block title %}Section 2{% endblock %}
+        {% block content %}
+        Contenu de la deuxième section de l accordéon.
+        {% endblock %}
+    ‹/twig:UxDsfr:Accordion>
+    ‹twig:UxDsfr:Accordion :expanded="true">
+        {% block title %}Section 3 (expanded){% endblock %}
+        {% block content %}
+        Cette section est déjà ouverte par défaut.
+        {% endblock %}
+    ‹/twig:UxDsfr:Accordion>
+‹/twig:UxDsfr:Accordion:Group>') }}
 
-<h2 class="fr-h3">Accordion</h2>
     <div class="fr-mt-4v">
-        <h3 class="fr-h4">Rendu</h3>
-        <div class="fr-mt-4v">
-            <twig:UxDsfr:Accordion:Group>
-                <twig:UxDsfr:Accordion>
-                    {% block title %}Section 1{% endblock %}
-                    {% block content %}
-                        Contenu de la première section de l'accordéon.
-                    {% endblock %}
-                </twig:UxDsfr:Accordion>
-                <twig:UxDsfr:Accordion>
-                    {% block title %}Section 2{% endblock %}
-                    {% block content %}
-                        Contenu de la deuxième section de l'accordéon.
-                    {% endblock %}
-                </twig:UxDsfr:Accordion>
-                <twig:UxDsfr:Accordion expanded="true">
-                    {% block title %}Section 3 (expanded){% endblock %}
-                    {% block content %}
-                        Cette section est déjà ouverte par défaut.
-                    {% endblock %}
-                </twig:UxDsfr:Accordion>
-            </twig:UxDsfr:Accordion:Group>
-        </div>
-    </div>
-    <div class="fr-mt-4v">
-        <h3 class="fr-h4">Exemples de code</h3>
+        <h2 class="fr-h3 fr-mt-8v">Snippets de code</h2>
         <div class="code-snippet">
             <h4 class="fr-h5">Structure de base</h4>
             {% set code1 = "&lt;twig:UxDsfr:Accordion:Group&gt;
@@ -55,7 +71,7 @@
             <pre><code class="language-html">{{ code1|raw }}</code></pre>
 
             <h4 class="fr-h5">Avec une section étendue par défaut</h4>
-            {% set code2 = "&lt;twig:UxDsfr:Accordion expanded=\"true\"&gt;
+            {% set code2 = "&lt;twig:UxDsfr:Accordion :expanded=\"true\"&gt;
     {% block title %}Section ouverte{% endblock %}
     {% block content %}
         Cette section est ouverte par défaut
@@ -64,5 +80,19 @@
             <pre><code class="language-html">{{ code2|raw }}</code></pre>
         </div>
     </div>
-{% endblock %}
 
+<h2 class="fr-h3 fr-mt-8v">Options</h2>
+<div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Options de Accordion</caption><thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Défaut</th><th scope="col">Valeurs autorisées</th></tr></thead><tbody>
+<tr><td><code>accordionId</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
+<tr><td><code>expanded</code></td><td><code>bool</code></td><td><code>false</code></td><td>—</td></tr>
+</tbody></table></div></div></div></div>
+
+<h2 class="fr-h3 fr-mt-8v">Blocs Twig</h2>
+<div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Blocs Twig disponibles</caption><thead><tr><th scope="col">Bloc</th><th scope="col">Usage</th></tr></thead><tbody>
+<tr><td><code>title</code></td><td>Zone personnalisable du template.</td></tr>
+<tr><td><code>content</code></td><td>Zone personnalisable du template.</td></tr>
+</tbody></table></div></div></div></div>
+
+<h2 class="fr-h3 fr-mt-8v">Attributs HTML</h2>
+<p>Les attributs <code>class</code>, <code>id</code>, <code>aria-*</code> et les attributs de données sont fusionnés avec les attributs DSFR via <code>attributes.defaults(...)</code>.</p>
+{% endblock %}

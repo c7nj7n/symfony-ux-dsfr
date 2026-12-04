@@ -14,7 +14,7 @@
     </twig:UxDsfr:Callout>
 
     <div class="fr-mt-4v">
-        <h3 class="fr-h4">Rendu</h3>
+        <h2 class="fr-h3 fr-mt-8v">Rendu</h2>
         <div class="fr-mt-4v">
             <h4 class="fr-h5">Exemples rapides</h4>
             <div class="fr-mt-2v">
@@ -31,7 +31,7 @@
     </div>
 
     <div class="fr-mt-4v">
-        <h3 class="fr-h4">Exemples de code</h3>
+        <h2 class="fr-h3 fr-mt-8v">Snippets de code</h2>
         <div class="code-snippet">
             <h4 class="fr-h5">Tag Twig</h4>
             {% set code1 = "&lt;twig:UxDsfr:Icon name='lock-2-line' /&gt;" %}
@@ -45,5 +45,15 @@
             <p>La liste complète des noms d'icônes se trouve dans <code>src/Resources/assets/dsfr-icons.json</code> (propriété <code>samples</code> et le champ <code>total</code> indique le nombre total d'icônes disponibles dans la palette DSFR).</p>
         </div>
     </div>
-{% endblock %}
 
+<h2 class="fr-h3 fr-mt-8v">Options</h2>
+<div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Options de Icon</caption><thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Défaut</th><th scope="col">Valeurs autorisées</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
+</tbody></table></div></div></div></div>
+
+<h2 class="fr-h3 fr-mt-8v">Attributs HTML</h2>
+<p>Les attributs <code>class</code>, <code>id</code>, <code>aria-*</code> et les attributs de données sont fusionnés avec les attributs DSFR via <code>attributes.defaults(...)</code>.</p>
+
+<h2 class="fr-h3 fr-mt-8v">Blocs Twig</h2>
+<p>Aucun bloc Twig public supplémentaire n’est déclaré par ce composant.</p>
+{% endblock %}

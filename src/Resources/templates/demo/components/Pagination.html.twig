@@ -17,7 +17,7 @@
     </div>
 
     <div class="fr-mt-4v">
-        <h2 class="fr-h3">Exemples de code</h2>
+        <h2 class="fr-h3 fr-mt-8v">Snippets de code</h2>
         <div class="code-snippet">
             {% set code_basic %}&lt;twig:UxDsfr:Pagination :current="10" :total="20" path="/articles?page=%d" /&gt;{% endset %}
             <pre><code class="language-html">{{ code_basic }}</code></pre>
@@ -31,4 +31,10 @@
             <pre><code class="language-text">{{ code_options }}</code></pre>
         </div>
     </div>
+
+<h2 class="fr-h3 fr-mt-8v">Attributs HTML</h2>
+<p>Les attributs <code>class</code>, <code>id</code>, <code>aria-*</code> et les attributs de données sont fusionnés avec les attributs DSFR via <code>attributes.defaults(...)</code>.</p>
+
+<h2 class="fr-h3 fr-mt-8v">Blocs Twig</h2>
+<p>Aucun bloc Twig public supplémentaire n’est déclaré par ce composant.</p>
 {% endblock %}
