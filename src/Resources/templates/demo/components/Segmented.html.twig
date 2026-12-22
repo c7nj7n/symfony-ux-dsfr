@@ -1,0 +1,123 @@
+{% extends "@UxDsfr/demo/components.html.twig" %}
+
+{% block text_content %}
+<h1 class="fr-h1">Contrôle segmenté</h1>
+<p class="fr-text--lead">Le composant <code>Segmented</code> permet de choisir un type de vue parmi plusieurs options d’affichage.</p>
+<h2 class="fr-h3 fr-mt-8v">Exemples</h2>
+<h3 class="fr-h5 fr-mt-6v">Simple</h3>
+<p>Le premier segment actif est sélectionné par défaut : le DSFR demande une valeur par défaut.</p>
+<div class="fr-mt-4v"><twig:UxDsfr:Segmented legend="Affichage des résultats" name="view" :elements="[
+    {label: 'Liste', value: 'list'},
+    {label: 'Carte', value: 'map'},
+    {label: 'Tableau', value: 'table'},
+]" /></div>
+<twig:UxDsfr:Highlight><pre><code class="language-html">&lt;twig:UxDsfr:Segmented legend="Affichage des résultats" name="view" :elements="[
+    {label: 'Liste', value: 'list'},
+    {label: 'Carte', value: 'map'},
+    {label: 'Tableau', value: 'table'},
+]" /&gt;</code></pre></twig:UxDsfr:Highlight>
+<h3 class="fr-h5 fr-mt-6v">Valeur sélectionnée et texte de description</h3>
+<div class="fr-mt-4v"><twig:UxDsfr:Segmented legend="Affichage des résultats" hint="Texte de description additionnel" name="view-hint" value="map" :elements="[
+    {label: 'Liste', value: 'list'},
+    {label: 'Carte', value: 'map'},
+    {label: 'Tableau', value: 'table'},
+]" /></div>
+<twig:UxDsfr:Highlight><pre><code class="language-html">&lt;twig:UxDsfr:Segmented legend="Affichage des résultats" hint="Texte de description additionnel" name="view-hint" value="map" :elements="[
+    {label: 'Liste', value: 'list'},
+    {label: 'Carte', value: 'map'},
+    {label: 'Tableau', value: 'table'},
+]" /&gt;</code></pre></twig:UxDsfr:Highlight>
+<h3 class="fr-h5 fr-mt-6v">Petite taille</h3>
+<div class="fr-mt-4v"><twig:UxDsfr:Segmented legend="Affichage des résultats" name="view-sm" size="sm" :elements="[
+    {label: 'Liste', value: 'list'},
+    {label: 'Carte', value: 'map'},
+    {label: 'Tableau', value: 'table'},
+]" /></div>
+<twig:UxDsfr:Highlight><pre><code class="language-html">&lt;twig:UxDsfr:Segmented legend="Affichage des résultats" name="view-sm" size="sm" :elements="[
+    {label: 'Liste', value: 'list'},
+    {label: 'Carte', value: 'map'},
+    {label: 'Tableau', value: 'table'},
+]" /&gt;</code></pre></twig:UxDsfr:Highlight>
+<h3 class="fr-h5 fr-mt-6v">Légende en ligne</h3>
+<p>Le texte de description n’est pas affiché avec une légende en ligne.</p>
+<div class="fr-mt-4v"><twig:UxDsfr:Segmented legend="Affichage" name="view-inline" legendInline :elements="[
+    {label: 'Liste', value: 'list'},
+    {label: 'Carte', value: 'map'},
+    {label: 'Tableau', value: 'table'},
+]" /></div>
+<twig:UxDsfr:Highlight><pre><code class="language-html">&lt;twig:UxDsfr:Segmented legend="Affichage" name="view-inline" legendInline :elements="[
+    {label: 'Liste', value: 'list'},
+    {label: 'Carte', value: 'map'},
+    {label: 'Tableau', value: 'table'},
+]" /&gt;</code></pre></twig:UxDsfr:Highlight>
+<h3 class="fr-h5 fr-mt-6v">Légende masquée</h3>
+<p>La légende reste obligatoire : les lecteurs d’écran la restituent.</p>
+<div class="fr-mt-4v"><twig:UxDsfr:Segmented legend="Affichage des résultats" name="view-no-legend" noLegend :elements="[
+    {label: 'Liste', value: 'list'},
+    {label: 'Carte', value: 'map'},
+    {label: 'Tableau', value: 'table'},
+]" /></div>
+<twig:UxDsfr:Highlight><pre><code class="language-html">&lt;twig:UxDsfr:Segmented legend="Affichage des résultats" name="view-no-legend" noLegend :elements="[
+    {label: 'Liste', value: 'list'},
+    {label: 'Carte', value: 'map'},
+    {label: 'Tableau', value: 'table'},
+]" /&gt;</code></pre></twig:UxDsfr:Highlight>
+<h3 class="fr-h5 fr-mt-6v">Avec icônes</h3>
+<div class="fr-mt-4v"><twig:UxDsfr:Segmented legend="Affichage des résultats" name="view-icons" :elements="[
+    {label: 'Liste', value: 'list', icon: 'list-unordered'},
+    {label: 'Carte', value: 'map', icon: 'road-map-line'},
+]" /></div>
+<twig:UxDsfr:Highlight><pre><code class="language-html">&lt;twig:UxDsfr:Segmented legend="Affichage des résultats" name="view-icons" :elements="[
+    {label: 'Liste', value: 'list', icon: 'list-unordered'},
+    {label: 'Carte', value: 'map', icon: 'road-map-line'},
+]" /&gt;</code></pre></twig:UxDsfr:Highlight>
+<h3 class="fr-h5 fr-mt-6v">Segment désactivé</h3>
+<div class="fr-mt-4v"><twig:UxDsfr:Segmented legend="Affichage des résultats" name="view-disabled" :elements="[
+    {label: 'Liste', value: 'list'},
+    {label: 'Carte', value: 'map', disabled: true},
+]" /></div>
+<twig:UxDsfr:Highlight><pre><code class="language-html">&lt;twig:UxDsfr:Segmented legend="Affichage des résultats" name="view-disabled" :elements="[
+    {label: 'Liste', value: 'list'},
+    {label: 'Carte', value: 'map', disabled: true},
+]" /&gt;</code></pre></twig:UxDsfr:Highlight>
+<h3 class="fr-h5 fr-mt-6v">Rattaché à un formulaire</h3>
+<p>Les attributs de <code>inputAttributes</code> vont sur chaque bouton radio, par exemple <code>form</code> pour envoyer le choix avec un formulaire placé ailleurs dans la page.</p>
+<div class="fr-mt-4v"><twig:UxDsfr:Segmented legend="Affichage des résultats" name="view-form" :inputAttributes="{form: 'filters'}" :elements="[
+    {label: 'Liste', value: 'list'},
+    {label: 'Carte', value: 'map'},
+    {label: 'Tableau', value: 'table'},
+]" /></div>
+<twig:UxDsfr:Highlight><pre><code class="language-html">&lt;twig:UxDsfr:Segmented legend="Affichage des résultats" name="view-form" :inputAttributes="{form: 'filters'}" :elements="[
+    {label: 'Liste', value: 'list'},
+    {label: 'Carte', value: 'map'},
+    {label: 'Tableau', value: 'table'},
+]" /&gt;</code></pre></twig:UxDsfr:Highlight>
+<h2 class="fr-h3 fr-mt-8v">Options</h2>
+<div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Options de Segmented</caption><thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Défaut</th><th scope="col">Valeurs autorisées</th></tr></thead><tbody>
+<tr><td><code>legend</code></td><td><code>string</code></td><td>obligatoire</td><td>—</td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td>obligatoire</td><td>Nom commun aux boutons radio</td></tr>
+<tr><td><code>elements</code></td><td><code>array</code></td><td>obligatoire</td><td>Au moins un segment, voir ci-dessous</td></tr>
+<tr><td><code>value</code></td><td><code>string|int|null</code></td><td><code>null</code></td><td>Valeur du segment sélectionné ; le premier segment actif par défaut</td></tr>
+<tr><td><code>id</code></td><td><code>string</code></td><td>généré</td><td>—</td></tr>
+<tr><td><code>hint</code></td><td><code>?string</code></td><td><code>null</code></td><td>—</td></tr>
+<tr><td><code>size</code></td><td><code>string</code></td><td><code>'md'</code></td><td>sm, md</td></tr>
+<tr><td><code>legendInline</code></td><td><code>bool</code></td><td><code>false</code></td><td>—</td></tr>
+<tr><td><code>noLegend</code></td><td><code>bool</code></td><td><code>false</code></td><td>—</td></tr>
+<tr><td><code>inputAttributes</code></td><td><code>array</code></td><td><code>[]</code></td><td>Attributs ajoutés à chaque bouton radio</td></tr>
+</tbody></table></div></div></div></div>
+<div class="fr-table fr-mt-4v"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption>Clés d’un segment (elements)</caption><thead><tr><th scope="col">Clé</th><th scope="col">Type</th><th scope="col">Défaut</th><th scope="col">Usage</th></tr></thead><tbody>
+<tr><td><code>label</code></td><td><code>string</code></td><td>obligatoire</td><td>Libellé, explicite et court</td></tr>
+<tr><td><code>value</code></td><td><code>string|int</code></td><td>obligatoire</td><td>Valeur envoyée</td></tr>
+<tr><td><code>id</code></td><td><code>?string</code></td><td><code>null</code></td><td>Identifiant du bouton radio, généré à partir de celui du composant par défaut</td></tr>
+<tr><td><code>icon</code></td><td><code>?string</code></td><td><code>null</code></td><td>Nom d’icône DSFR, sans <code>fr-icon-</code></td></tr>
+<tr><td><code>disabled</code></td><td><code>bool</code></td><td><code>false</code></td><td>—</td></tr>
+</tbody></table></div></div></div></div>
+<h2 class="fr-h3 fr-mt-8v">Accessibilité</h2>
+<ul>
+    <li>Le contrôle est un <code>&lt;fieldset&gt;</code> de boutons radio : les flèches du clavier passent d’un segment à l’autre.</li>
+    <li>La légende est obligatoire, même masquée.</li>
+    <li>Le JavaScript du DSFR passe les segments à la verticale quand la place manque : préférer des libellés courts.</li>
+</ul>
+<h2 class="fr-h3 fr-mt-8v">Attributs HTML</h2>
+<p>Les attributs <code>class</code>, <code>id</code>, <code>disabled</code>, <code>aria-*</code> et les attributs de données sont fusionnés avec les attributs DSFR du <code>&lt;fieldset&gt;</code> via <code>attributes.defaults(...)</code>.</p>
+{% endblock %}

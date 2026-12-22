@@ -1,0 +1,18 @@
+<fieldset {{ attributes.defaults({id: id, class: ['fr-segmented', size == 'sm' ? 'fr-segmented--sm', noLegend ? 'fr-segmented--no-legend']|filter(c => c)|join(' ')}) }}>
+    <legend class="fr-segmented__legend{{ legendInline ? ' fr-segmented__legend--inline' }}">
+        {{ legend }}
+        {% if hint and not legendInline %}<span class="fr-hint-text">{{ hint }}</span>{% endif %}
+    </legend>
+    <div class="fr-segmented__elements">
+        {% for element in elements %}
+            <div class="fr-segmented__element">
+                <input type="radio" id="{{ element.id }}" name="{{ name }}" value="{{ element.value }}"
+                    {%- if element.value is same as(value) %} checked{% endif %}
+                    {%- if element.disabled %} disabled{% endif %}
+                    {%- for attribute, attributeValue in inputAttributes|filter(v => v is not same as(false) and v is not null) %} {{ attribute }}{% if attributeValue is not same as(true) %}="{{ attributeValue }}"{% endif %}{% endfor -%}
+                >
+                <label class="{{ element.icon ? 'fr-icon-' ~ element.icon ~ ' ' }}fr-label" for="{{ element.id }}">{{ element.label }}</label>
+            </div>
+        {% endfor %}
+    </div>
+</fieldset>

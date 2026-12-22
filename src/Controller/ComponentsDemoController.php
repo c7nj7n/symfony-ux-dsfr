@@ -170,6 +170,12 @@ class ComponentsDemoController extends AbstractController
         return $this->render('@UxDsfr/demo/components/LayoutSideMenu.html.twig');
     }
 
+    #[Route('/Segmented', '_Segmented')]
+    public function Segmented()
+    {
+        return $this->render('@UxDsfr/demo/components/Segmented.html.twig');
+    }
+
     #[Route('/Tag', '_Tag')]
     public function Tag()
     {
